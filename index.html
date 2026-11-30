@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.31</title>
+<title>Доброслав — повітряна обстановка 5.8.32</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -274,7 +274,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <header><div><h1>Доброслав — повітряна обстановка</h1><div class="sub">Локальний інформаційний монітор</div></div><div class="clock"><div id="clock"></div><div class="date" id="date"></div></div></header>
 <div id="map"></div>
 <div class="notice">UkraineAlarm — місцеві статуси й повідомлення; alerts.in.ua — обласні статуси. Офіційне оповіщення має пріоритет.</div>
-<div class="toolbar"><button aria-controls="powerDialog5815" aria-expanded="false" aria-haspopup="dialog" id="powerOpen5815" type="button">💡 Графік світла</button><a href="https://www.dtek-oem.com.ua/ua/shutdowns" id="emergencyDtekLink" rel="noopener noreferrer" target="_blank" title="Перевірити аварійні та інші відключення за адресою на офіційному сайті ДТЕК Одеські електромережі">⚡ Перевірити відключення ↗</a><a aria-controls="communityDialog32" aria-expanded="false" aria-haspopup="dialog" href="https://dobroslav-community-test.gw85rpjd2z.workers.dev/" id="communityOpen32" rel="noopener noreferrer" target="_blank" title="Повідомити про комунальну проблему або переглянути звернення громади">🏘 Проблеми громади</a><button id="statsOpen528" type="button" aria-haspopup="dialog">Статистика тривог</button><button class="selected" id="viewDobro">Доброслав</button><button id="viewUa">Україна</button><button id="refreshData580" type="button">Оновити зараз</button><div class="ui-menu-wrap"><button aria-expanded="false" aria-haspopup="true" class="ui-menu-trigger" id="uiSettingsMenu" type="button">⚙ Налаштування</button><div class="ui-menu-pop" hidden=""><button id="toggleTargets">Цілі: увімкнено</button><button id="toggleAlerts">Тривоги: увімкнено</button><button aria-expanded="false" id="layersButton">Шари ⚙</button><button id="baseMapButton" type="button">Супутник</button><button id="refreshApp" title="Перевірити версію на сервері та перезавантажити сторінку" type="button">↻ Версія</button><a id="emergencyAdminLink5830" href="https://rs2tdgjrt7-star.github.io/dobroslav-air-monitor/emergency-admin.html" target="_blank" rel="noopener noreferrer">Адміністрування аварійних повідомлень ↗</a></div></div><div class="ui-menu-wrap"><button aria-expanded="false" aria-haspopup="true" class="ui-menu-trigger" id="uiMapsMenu" type="button">▤ Інші карти</button><div class="ui-menu-pop" hidden=""><a aria-label="Відкрити карту UkraineAlarm у новій вкладці" href="https://map.ukrainealarm.com/" id="ukraineAlarmLink5816" rel="noopener noreferrer" target="_blank" title="Карта повітряних тривог UkraineAlarm">🔔 UkraineAlarm ↗</a><a aria-label="Відкрити зовнішню карту MAPA.UA в новій вкладці" href="https://mapa.ua/" id="mapaUaLink" rel="noopener noreferrer" target="_blank" title="Незалежна карта MAPA.UA — відкрити в новій вкладці">MAPA.UA ↗</a></div></div></div><div class="alert-state" id="alertState">alerts.in.ua: перевіряємо джерело…</div><div class="oblast-state unknown" id="oblastState" role="status">Одеська область (не статус громади): перевіряємо…</div><div class="layer-menu" hidden="" id="layerMenu"><b>Налаштування карти</b><label><input checked="" id="showApprox" type="checkbox"/>Орієнтовні райони</label><label><input checked="" id="showRings" type="checkbox"/>Кола 20 / 50 / 100 км</label><label><input checked="" id="showLabels" type="checkbox"/>Підписи цілей</label><label><input checked="" id="showRegionInfo" type="checkbox"/>Інформація про область</label></div><section class="panel" id="mainPanel">
+<div class="toolbar"><button aria-controls="powerDialog5815" aria-expanded="false" aria-haspopup="dialog" id="powerOpen5815" type="button">💡 Графік світла</button><a href="https://www.dtek-oem.com.ua/ua/shutdowns" id="emergencyDtekLink" rel="noopener noreferrer" target="_blank" title="Перевірити аварійні та інші відключення за адресою на офіційному сайті ДТЕК Одеські електромережі">⚡ Перевірити відключення ↗</a><a aria-controls="communityDialog32" aria-expanded="false" aria-haspopup="dialog" href="https://dobroslav-community-test.gw85rpjd2z.workers.dev/" id="communityOpen32" rel="noopener noreferrer" target="_blank" title="Повідомити про комунальну проблему або переглянути звернення громади">🏘 Проблеми громади</a><button id="statsOpen528" type="button" aria-haspopup="dialog">Статистика тривог</button><button class="selected" id="viewDobro">Доброслав</button><button id="viewUa">Україна</button><button id="refreshData580" type="button">Оновити зараз</button><div class="ui-menu-wrap"><button aria-expanded="false" aria-haspopup="true" class="ui-menu-trigger" id="uiSettingsMenu" type="button">⚙ Налаштування</button><div class="ui-menu-pop" hidden=""><button id="toggleTargets">Цілі: увімкнено</button><button id="toggleAlerts">Тривоги: увімкнено</button><button aria-expanded="false" id="layersButton">Шари ⚙</button><button id="baseMapButton" type="button">Супутник</button><button id="refreshApp" title="Перевірити версію на сервері та перезавантажити сторінку" type="button">↻ Версія</button></div></div><div class="ui-menu-wrap"><button aria-expanded="false" aria-haspopup="true" class="ui-menu-trigger" id="uiMapsMenu" type="button">▤ Інші карти</button><div class="ui-menu-pop" hidden=""><a aria-label="Відкрити карту UkraineAlarm у новій вкладці" href="https://map.ukrainealarm.com/" id="ukraineAlarmLink5816" rel="noopener noreferrer" target="_blank" title="Карта повітряних тривог UkraineAlarm">🔔 UkraineAlarm ↗</a><a aria-label="Відкрити зовнішню карту MAPA.UA в новій вкладці" href="https://mapa.ua/" id="mapaUaLink" rel="noopener noreferrer" target="_blank" title="Незалежна карта MAPA.UA — відкрити в новій вкладці">MAPA.UA ↗</a></div></div></div><div class="alert-state" id="alertState">alerts.in.ua: перевіряємо джерело…</div><div class="oblast-state unknown" id="oblastState" role="status">Одеська область (не статус громади): перевіряємо…</div><div class="layer-menu" hidden="" id="layerMenu"><b>Налаштування карти</b><label><input checked="" id="showApprox" type="checkbox"/>Орієнтовні райони</label><label><input checked="" id="showRings" type="checkbox"/>Кола 20 / 50 / 100 км</label><label><input checked="" id="showLabels" type="checkbox"/>Підписи цілей</label><label><input checked="" id="showRegionInfo" type="checkbox"/>Інформація про область</label></div><section class="panel" id="mainPanel">
 <details id="community381" open=""><summary>Повітряна тривога · Доброславська громада</summary><p>Окремий віджет громади (код 959). Дані надає alerts.na-agency.com. Якщо віджет недоступний, перевіряйте офіційні канали оповіщення.</p><iframe height="200" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://alerts.na-agency.com/widget?region=959&amp;type=card" title="Повітряна тривога Доброславська громада" width="360"></iframe><p><a href="https://alerts.na-agency.com/region/959-dobroslavska-terytorialna-hromada" rel="noopener noreferrer" target="_blank">Відкрити стан громади на сайті джерела ↗</a></p><p>Цей віджет показує інформацію, але не запускає звукову сирену карти. Для звуку потрібне окреме перевірене джерело даних.</p></details>
 <div class="panel-heading"><div class="place"><span class="dot" id="dot"></span>Доброслав<small>Одеський район · Одеська область</small></div><div class="panel-actions"><button aria-pressed="false" id="compactPanel" title="Компактний режим панелі">Компактно</button><button aria-expanded="true" aria-label="Згорнути панель" id="collapsePanel">Згорнути</button></div></div><div class="v29-controls"><button id="v29Mode" type="button">День</button><button aria-expanded="false" id="v29JournalBtn" type="button">Журнал</button><button aria-expanded="false" id="v29SourcesBtn" type="button">Джерела</button><button id="v34Home" type="button">Головна ↑</button></div><div class="v29-box" hidden="" id="v29Sources" role="status">Перевіряємо джерела…</div><div class="v29-box" hidden="" id="v29Journal"><b>Журнал NEPTUN (лише на цьому пристрої)</b><div class="v29-filter"><label for="v29Window">Період:</label><select id="v29Window"><option value="15">15 хв</option><option value="30">30 хв</option><option selected="" value="60">60 хв</option></select><button id="v29Clear" style="width:auto;margin:0;padding:5px 8px" type="button">Очистити</button></div><div aria-label="Фільтр журналу" class="v33-tabs" role="group"><button aria-pressed="true" data-filter="all" type="button">Усі</button><button aria-pressed="false" data-filter="point" type="button">Точкові</button><button aria-pressed="false" data-filter="approx" type="button">Орієнтовні</button></div><div class="v33-summary" id="v33Summary"></div><div class="v29-journal" id="v29JournalList">Повідомлень поки немає.</div></div><div class="v29-box" id="v30Region" role="status">AlarmMap: перевіряємо місцеві статуси…</div><div class="source-health" id="sourceHealth" role="status">NEPTUN: очікуємо відповідь</div><div class="v31-explain" id="v31Explain" role="status">Позначки відображаються лише за наявності координат. Орієнтовні координати не означають підтверджене місцеположення. Відсутність позначок не означає відсутність загрози.</div><div id="possibleZones" role="status">Повідомлення про можливі загрози: очікуємо дані. Відсутність даних не означає відсутність загрози.</div><div id="measureInfo" role="status">Відстань від Доброслава: натисніть будь-яку точку карти для вимірювання.</div><div class="data-audit" id="dataAudit" role="status">Перевіряємо час і якість повідомлень…</div>
 <div class="status" id="status"><h2 id="title">ЗАВАНТАЖЕННЯ ДАНИХ…</h2><p id="text">Очікуємо дані NEPTUN.</p><div class="distance" id="distance"></div><div class="movement" id="movement">—</div><div class="details" id="details"></div></div>
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>◉ точкова позначка джерела ≠ підтверджена координата</span><span class="approx-key">◌ орієнтовний район</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer>Версія 5.8.31 · <a href="https://neptun.in.ua/" rel="noopener noreferrer" target="_blank">NEPTUN</a> — неофіційні повідомлення · <a href="https://alerts.in.ua/" rel="noopener noreferrer" target="_blank">alerts.in.ua</a> — статус області · UkraineAlarm — місцеві статуси · Офіційне оповіщення має пріоритет</footer>
+<footer>Версія 5.8.32 · <a href="https://neptun.in.ua/" rel="noopener noreferrer" target="_blank">NEPTUN</a> — неофіційні повідомлення · <a href="https://alerts.in.ua/" rel="noopener noreferrer" target="_blank">alerts.in.ua</a> — статус області · UkraineAlarm — місцеві статуси · Офіційне оповіщення має пріоритет</footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2041,11 +2041,13 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 #communityNotices p { margin:4px 0; overflow-wrap:anywhere }
 #mainPanel.collapsed #communityNotices { display:none }
 </style>
-<section id="communityNotices">
+<section id="communityNotices" aria-label="Аварійні повідомлення">
+<strong id="communityNoticesHeading">Аварійні повідомлення</strong>
 <label for="communityNoticeTown"><strong>Мій населений пункт</strong></label>
-<select id="communityNoticeTown"><option value="">Уся громада</option></select>
+<select id="communityNoticeTown"><option value="">Усі населені пункти</option></select>
 <div id="communityNoticeCards"></div>
 <small id="communityNoticeStatus" role="status"></small>
+<p><a href="./emergency-admin.html">Адміністрування повідомлень</a></p>
 </section>
 <script>
 (() => {
@@ -2054,9 +2056,9 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
  let records=[],busy=false,loaded=false,failed=false;
  const time=new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  function stamp(v){if(!v)return 'Не визначено';const d=new Date(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v)?v.replace(' ','T')+'Z':v);return Number.isFinite(+d)?time.format(d):'Не визначено';}
- const places=new Set(['Доброслав','Кремидівка','Якове','Степове','Трояндове','Благодатне','Старі Шомполи','Вовківське','Ставки']);
+ const places=new Set(["Благодатне", "Великі Ламзаки", "Вовківське", "Доброслав", "Кремидівка", "Ониськове", "Ставки", "Старі Шомполи", "Степове", "Трояндове", "Улянівка", "Христо-Ботеве", "Шевченкове-Кут", "Якове"]);
  let saved='';try{saved=localStorage.getItem(key)||'';}catch{}if(saved)places.add(saved);
- function options(){const current=town.value||saved;town.replaceChildren(new Option('Уся громада',''));for(const p of [...places].sort((a,b)=>a.localeCompare(b,'uk')))town.add(new Option(p,p));town.value=current;}
+ function options(){const current=town.value||saved;town.replaceChildren(new Option('Усі населені пункти',''));for(const p of [...places].sort((a,b)=>a.localeCompare(b,'uk')))town.add(new Option(p,p));town.value=current;}
  options();
  function render(){
  cards.replaceChildren();if(!loaded){state.textContent=failed?'Аварійні повідомлення тимчасово недоступні.':'Очікуємо дані…';return;}
@@ -2157,10 +2159,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
    requestAnimationFrame(()=>{if(typeof map!=='undefined')map.invalidateSize({pan:false,animate:false});});
  }
  function refreshNotices(){
-   const first=cards.querySelector('article strong');
-   noticeDetails.hidden=!first;
-   if(first)summary.textContent=first.textContent;
-   else noticeDetails.open=false;
+   summary.textContent='Аварійні повідомлення';
  }
  function refreshStatus(){
    $('phoneAlert').textContent='Доброславська громада: '+(localStatus?.textContent.trim()||'очікуємо дані');
@@ -2177,13 +2176,14 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
    document.body.classList.toggle('phone-layout',media.matches);
    if(media.matches){
      top.prepend(box);
-     cards.before(noticeDetails);
-     noticeDetails.append(cards);
+     box.before(noticeDetails);
+     noticeDetails.append(box);
+     $('communityNoticesHeading').hidden=true;
      refreshNotices();
      refreshStatus();
      layoutMap();
    }else{
-     noticeDetails.before(cards);
+     $('communityNoticesHeading').hidden=false;
      noticeDetails.remove();
      originalPosition.after(box);
      document.body.style.removeProperty('--phone-top');
