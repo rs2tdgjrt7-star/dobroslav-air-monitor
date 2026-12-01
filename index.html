@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.33</title>
+<title>Доброслав — повітряна обстановка 5.8.34</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>◉ точкова позначка джерела ≠ підтверджена координата</span><span class="approx-key">◌ орієнтовний район</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer>Версія 5.8.33 · <a href="https://neptun.in.ua/" rel="noopener noreferrer" target="_blank">NEPTUN</a> — неофіційні повідомлення · <a href="https://alerts.in.ua/" rel="noopener noreferrer" target="_blank">alerts.in.ua</a> — статус області · UkraineAlarm — місцеві статуси · Офіційне оповіщення має пріоритет</footer>
+<footer>Версія 5.8.34 · <a href="https://neptun.in.ua/" rel="noopener noreferrer" target="_blank">NEPTUN</a> — неофіційні повідомлення · <a href="https://alerts.in.ua/" rel="noopener noreferrer" target="_blank">alerts.in.ua</a> — статус області · UkraineAlarm — місцеві статуси · Офіційне оповіщення має пріоритет</footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2045,6 +2045,11 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 #communityNoticesHeading:not([hidden]){display:block;margin-bottom:8px}
 #communityNotices a{color:#8ac8ff}
 #communityNotices article.weather-notice{border-color:#7abce9}
+.community-notice-marker{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;min-height:44px;margin:-22px 0 0 14px;background:#172536;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;box-shadow:0 2px 6px #0008;font-size:18px}
+.community-notice-marker:focus-visible{outline:3px solid #72b9ff;outline-offset:2px}
+.community-map-notices{max-height:min(280px,38vh);overflow:auto;padding-right:6px}
+.community-map-notices article+article{border-top:1px solid #bbc6d0;padding-top:10px;margin-top:10px}
+.community-map-notices p{margin:4px 0;overflow-wrap:anywhere}
 @media(max-width:650px){#phoneNav button{white-space:normal;overflow-wrap:anywhere}}
 </style>
 <section id="communityNotices" aria-label="Аварійні повідомлення">
@@ -2060,6 +2065,43 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
  const town=$('communityNoticeTown'),cards=$('communityNoticeCards'),state=$('communityNoticeStatus'),key='dobroslav-notice-town';
  $('community381').after($('communityNotices'));
  let records=[],busy=false,loaded=false,failed=false;
+ // Settlement centers are representative points, not outage coordinates.
+ const positions=new Map(Object.entries({
+   'Благодатне':[46.75194,30.83167], 'Великі Ламзаки':[46.80126,30.79166],
+   'Вовківське':[46.82566,30.88110], 'Доброслав':[DOBROSLAV_LAT,DOBROSLAV_LON],
+   'Кремидівка':[46.73351,30.78472], 'Ониськове':[46.92344,30.82406],
+   'Ставки':[46.87694,30.81388], 'Старі Шомполи':[46.84379,30.77737],
+   'Степове':[46.78231,30.75428], 'Трояндове':[46.89373,30.85593],
+   'Улянівка':[46.84739,30.86388], 'Христо-Ботеве':[46.77322,30.79716],
+   'Шевченкове-Кут':[46.87417,30.90750], 'Якове':[46.88586,30.77210]
+ }));
+ const localBoundary=local589Layer.getLayers().find(layer=>layer.feature?.properties.katottg==='UA51100170000087238');
+ const communityBounds=localBoundary?.getBounds()||L.latLngBounds([...positions.values()]);
+ const markerLayer=L.layerGroup().addTo(map);
+ const markers=new Map();
+ const categories={water:{icon:'💧',label:'Водопостачання'},electricity:{icon:'⚡',label:'Електропостачання'},other:{icon:'⚠️',label:'Інше аварійне повідомлення'}};
+ const markerCategory=m=>m.category==='water'||m.category==='electricity'?m.category:'other';
+
+ function fitCommunity(){
+   map.invalidateSize({pan:false,animate:false});
+   const viewport=map.getContainer().getBoundingClientRect();
+   const panel=$('mainPanel');
+   const panelBox=panel.getBoundingClientRect();
+   const toolbar=document.querySelector('.toolbar').getBoundingClientRect();
+   const left=panelBox.width&&panelBox.bottom>viewport.top
+     ?Math.min(Math.max(0,panelBox.right-viewport.left),viewport.width*.6):0;
+   const top=toolbar.width?Math.min(Math.max(0,toolbar.bottom-viewport.top),viewport.height*.25):0;
+   map.fitBounds(communityBounds,{paddingTopLeft:[left+20,top+20],paddingBottomRight:[20,25],maxZoom:13,animate:false});
+ }
+ const localButton=$('viewDobro');
+ const originalLocalClick=localButton.onclick;
+ localButton.onclick=()=>{
+   originalLocalClick();
+   fitCommunity();
+ };
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!$('viewUa').classList.contains('selected'))fitCommunity();
+ }));
  const time=new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  function stamp(v){if(!v)return 'Не визначено';const d=new Date(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v)?v.replace(' ','T')+'Z':v);return Number.isFinite(+d)?time.format(d):'Не визначено';}
  const places=new Set(["Благодатне", "Великі Ламзаки", "Вовківське", "Доброслав", "Кремидівка", "Ониськове", "Ставки", "Старі Шомполи", "Степове", "Трояндове", "Улянівка", "Христо-Ботеве", "Шевченкове-Кут", "Якове"]);
@@ -2072,13 +2114,56 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
    const deadline=new Date((m.estimated_restore_at||'').replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)$/,'$1T$2Z'));
    return Number.isFinite(+deadline)&&+deadline>Date.now();
  }
- function render(){
- cards.replaceChildren();if(!loaded){state.textContent=failed?'Аварійні повідомлення тимчасово недоступні.':'Очікуємо дані…';return;}
- const visible=records.filter(m=>weatherIsCurrent(m)&&(!town.value||m.settlement===town.value||m.settlement==='Уся громада'));
- const extra=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Ще повідомлень: '+(visible.length-1);extra.append(summary);
- for(const [i,m] of visible.entries()){
+ function makeCard(m){
  const card=document.createElement('article'),title=document.createElement('strong');const weather=isWeather(m);card.classList.toggle('weather-notice',weather);title.textContent=weather?'Погодні попередження · '+m.title.slice('Погода: '.length):({electricity:'Електропостачання',water:'Водопостачання',other:'Інше'}[m.category]||'Повідомлення')+' · '+m.title;card.append(title);
  for(const value of weather?[m.settlement,m.description,...(m.started_at?['Початок: '+stamp(m.started_at)]:[]),'Діє до: '+stamp(m.estimated_restore_at),'Джерело: '+(m.source||'Не зазначено')]:[m.settlement,m.description,'Причина: '+(m.reason||'Не визначено'),'Початок: '+stamp(m.started_at),'Прогноз відновлення: '+stamp(m.estimated_restore_at),'Джерело: '+(m.source||'Не зазначено'),'Оновлено: '+stamp(m.updated_at)]){const p=document.createElement('p');p.textContent=value;card.append(p);}
+ return card;
+ }
+ function renderMarkers(current){
+   const groups=new Map();
+   for(const m of current){
+     if(!positions.has(m.settlement)&&m.settlement!=='Уся громада')continue;
+     if(!groups.has(m.settlement))groups.set(m.settlement,[]);
+     groups.get(m.settlement).push(m);
+   }
+   for(const [place,{marker}] of markers){
+     if(!groups.has(place)){markerLayer.removeLayer(marker);markers.delete(place);}
+   }
+   for(const [place,messages] of groups){
+     const prior=markers.get(place);
+     const signature=JSON.stringify([messages,failed]);
+     if(prior?.signature===signature)continue;
+     const kinds=[...new Set(messages.map(markerCategory))];
+     const symbols=kinds.map(kind=>categories[kind].icon).join(' ');
+     const names=kinds.map(kind=>categories[kind].label).join(', ');
+     const content=document.createElement('div');
+     content.className='community-map-notices';
+     if(failed){
+       const stale=document.createElement('p');
+       stale.textContent='Оновлення недоступне. Показано останні отримані дані.';
+       content.append(stale);
+     }
+     content.append(...messages.map(makeCard));
+     const position=positions.get(place)||communityBounds.getCenter();
+     const marker=prior?.marker||L.marker(position,{zIndexOffset:1200});
+     marker.setIcon(L.divIcon({className:'community-notice-anchor',html:'<span class="community-notice-marker" aria-hidden="true">'+symbols+'</span>',iconSize:[0,0],iconAnchor:[0,0]}));
+     marker.options.alt=place+' — '+names;
+     if(prior)marker.setPopupContent(content);
+     else marker.bindPopup(content,{maxWidth:295,minWidth:170,autoPanPadding:[22,22]}).addTo(markerLayer);
+     const element=marker.getElement();
+     element?.setAttribute('aria-label',marker.options.alt);
+     if(element)element.title=marker.options.alt;
+     markers.set(place,{marker,signature});
+   }
+ }
+ function render(){
+ cards.replaceChildren();if(!loaded){state.textContent=failed?'Аварійні повідомлення тимчасово недоступні.':'Очікуємо дані…';return;}
+ const current=records.filter(weatherIsCurrent);
+ renderMarkers(current);
+ const visible=current.filter(m=>!town.value||m.settlement===town.value||m.settlement==='Уся громада');
+ const extra=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Ще повідомлень: '+(visible.length-1);extra.append(summary);
+ for(const [i,m] of visible.entries()){
+ const card=makeCard(m);
  (i===0?cards:extra).append(card);
  }if(visible.length>1)cards.append(extra);
  state.textContent=(failed?'Оновлення недоступне. Показано останні отримані дані. ':'')+'Активних повідомлень: '+visible.length+(visible.length?'':'. Відсутність повідомлень не підтверджує відсутність аварій.');
