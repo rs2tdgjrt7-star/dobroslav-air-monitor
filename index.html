@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.34</title>
+<title>Доброслав — повітряна обстановка 5.8.36</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>◉ точкова позначка джерела ≠ підтверджена координата</span><span class="approx-key">◌ орієнтовний район</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer>Версія 5.8.34 · <a href="https://neptun.in.ua/" rel="noopener noreferrer" target="_blank">NEPTUN</a> — неофіційні повідомлення · <a href="https://alerts.in.ua/" rel="noopener noreferrer" target="_blank">alerts.in.ua</a> — статус області · UkraineAlarm — місцеві статуси · Офіційне оповіщення має пріоритет</footer>
+<footer>Версія 5.8.36 · <a href="https://neptun.in.ua/" rel="noopener noreferrer" target="_blank">NEPTUN</a> — неофіційні повідомлення · <a href="https://alerts.in.ua/" rel="noopener noreferrer" target="_blank">alerts.in.ua</a> — статус області · UkraineAlarm — місцеві статуси · Офіційне оповіщення має пріоритет</footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2045,12 +2045,12 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 #communityNoticesHeading:not([hidden]){display:block;margin-bottom:8px}
 #communityNotices a{color:#8ac8ff}
 #communityNotices article.weather-notice{border-color:#7abce9}
-.community-notice-marker{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;min-height:44px;margin:-22px 0 0 14px;background:#172536;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;box-shadow:0 2px 6px #0008;font-size:18px}
-.community-notice-marker:focus-visible{outline:3px solid #72b9ff;outline-offset:2px}
+.community-notice-marker{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;min-height:44px;margin:-65px 0 0 0;transform:translateX(-50%);background:#172536;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;box-shadow:0 2px 6px #0008;font-size:18px}
+.community-notice-anchor:focus-visible .community-notice-marker{outline:3px solid #72b9ff;outline-offset:2px}
 .community-map-notices{max-height:min(280px,38vh);overflow:auto;padding-right:6px}
 .community-map-notices article+article{border-top:1px solid #bbc6d0;padding-top:10px;margin-top:10px}
 .community-map-notices p{margin:4px 0;overflow-wrap:anywhere}
-@media(max-width:650px){#phoneNav button{white-space:normal;overflow-wrap:anywhere}}
+
 </style>
 <section id="communityNotices" aria-label="Аварійні повідомлення">
 <strong id="communityNoticesHeading">Аварійні повідомлення</strong>
@@ -2091,13 +2091,20 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
    const left=panelBox.width&&panelBox.bottom>viewport.top
      ?Math.min(Math.max(0,panelBox.right-viewport.left),viewport.width*.6):0;
    const top=toolbar.width?Math.min(Math.max(0,toolbar.bottom-viewport.top),viewport.height*.25):0;
-   map.fitBounds(communityBounds,{paddingTopLeft:[left+20,top+20],paddingBottomRight:[20,25],maxZoom:13,animate:false});
+   // Fit at a fractional zoom so the community can use the available map area.
+   const zoomSnap=map.options.zoomSnap;
+   try{
+     map.options.zoomSnap=.25;
+     map.fitBounds(communityBounds,{paddingTopLeft:[left+20,top+20],paddingBottomRight:[20,25],maxZoom:13,animate:false});
+   }finally{
+     map.options.zoomSnap=zoomSnap;
+   }
  }
  const localButton=$('viewDobro');
- const originalLocalClick=localButton.onclick;
  localButton.onclick=()=>{
-   originalLocalClick();
    fitCommunity();
+   localButton.classList.add('selected');
+   $('viewUa').classList.remove('selected');
  };
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(!$('viewUa').classList.contains('selected'))fitCommunity();
@@ -2146,7 +2153,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
      content.append(...messages.map(makeCard));
      const position=positions.get(place)||communityBounds.getCenter();
      const marker=prior?.marker||L.marker(position,{zIndexOffset:1200});
-     marker.setIcon(L.divIcon({className:'community-notice-anchor',html:'<span class="community-notice-marker" aria-hidden="true">'+symbols+'</span>',iconSize:[0,0],iconAnchor:[0,0]}));
+     marker.setIcon(L.divIcon({className:'community-notice-anchor',html:'<span class="community-notice-marker" aria-hidden="true">'+symbols+'</span>',iconSize:[0,0],iconAnchor:[0,0],popupAnchor:[0,-62]}));
      marker.options.alt=place+' — '+names;
      if(prior)marker.setPopupContent(content);
      else marker.bindPopup(content,{maxWidth:295,minWidth:170,autoPanPadding:[22,22]}).addTo(markerLayer);
@@ -2188,8 +2195,9 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
  #phoneTop select{min-height:44px;font-size:16px}
  #phoneAlert{display:block;margin:4px 0;font-size:14px;font-weight:700}
  #phoneNotices summary{min-height:44px;display:flex;align-items:center;padding:5px 8px;color:#ffe0a4;background:#45351e;border-radius:8px;overflow-wrap:anywhere}
- #phoneNav{inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px 7px calc(8px + env(safe-area-inset-bottom))}
+ #phoneNav{inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
  #phoneNav button,#phonePower button,#phonePower a{margin:0;min-height:46px;padding:6px 2px;font-size:13px}
+ #phoneNav button{font-size:clamp(10px,3.1vw,13px);padding-inline:1px;white-space:nowrap}
  #phonePower{left:8px;right:8px;bottom:calc(65px + env(safe-area-inset-bottom));padding:8px;border:1px solid #40506a;border-radius:10px}
  #phonePower a{display:flex;align-items:center;justify-content:center;color:inherit}
  body.phone-layout #mainPanel.phone-open{display:block!important;position:fixed!important;inset:var(--phone-top) 7px auto!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - var(--phone-top) - 68px - env(safe-area-inset-bottom))!important;overflow:auto!important}
@@ -2206,7 +2214,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 <nav id="phoneNav" aria-label="Основні розділи">
  <button id="phoneMapButton" type="button">Карта</button>
  <button id="phonePowerButton" type="button" aria-controls="phonePower" aria-expanded="false">Світло</button>
- <button id="phoneStats528" type="button" aria-haspopup="dialog">Статистика</button>
+ <button id="phoneStats528" type="button" aria-haspopup="dialog" aria-label="Статистика повітряних тривог">Історія</button>
  <button id="phoneProblemsButton" type="button">Проблеми</button>
  <button id="phoneMoreButton" type="button" aria-controls="mainPanel" aria-expanded="false">Ще</button>
 </nav>
