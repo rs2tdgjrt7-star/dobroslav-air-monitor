@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.38</title>
+<title>Доброслав — повітряна обстановка 5.8.39</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.38</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.39</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -735,8 +735,13 @@ async function update(){if(requestInFlight)return;requestInFlight=true;try{const
  let zone="safe";
  if(!nearest){const approx=visible.filter(t=>!isPrecise(t));$("title").textContent=approx.length?"Є ОРІЄНТОВНІ ПОВІДОМЛЕННЯ":"Немає актуальних координатних даних";$("text").textContent=approx.length?`NEPTUN має ${approx.length} повідомлень без підтвердженої точності. Перегляньте список нижче; лічильники відстаней використовують лише точкові координати за оцінкою джерела. Можливий перетин зон орієнтовними повідомленнями показано окремо.`:"Немає актуальних точкових координат за оцінкою джерела. Це не означає відсутність загрози.";$("distance").textContent="";$("details").textContent=approx.length?"Орієнтовні координати показані умовно; кола невизначеності лише якщо їхній радіус вказало джерело.":"";$("movement").textContent="Напрямок руху не підтверджено; дивіться повідомлення нижче"}
  else{const{t,km}=nearest,m=movementInfo(t,km);$("distance").textContent=Math.round(km)+" км";$("movement").textContent=m.text;$("movement").style.color=m.state==="approaching"?"#ffcf55":m.state==="leaving"?"#70d99a":"#c7d0dc";let info=verifiedType(t);const shownCourse=t.heading!=null&&Number.isFinite(Number(t.heading))?Number(t.heading):m.bearing;if(shownCourse!=null&&!Number.isNaN(shownCourse))info+=` · курс ${Math.round(shownCourse)}° → ${direction(shownCourse)}${t.heading==null?" (за рухом)":""}`;info+=` · ${relativeText(t)}`;if(t.confidenceLevel)info+=` · ${confidenceUk(t.confidenceLevel)} достовірність повідомлення`;const fr=freshness(t);info+=` · ${fr.text}`;$("details").textContent=info;if(km<=20)zone="20";else if(km<=50)zone="50";else if(km<=100)zone="100";$("title").textContent=zone==="20"?"ЦІЛЬ У ЗОНІ 20 КМ":zone==="50"?"ЦІЛЬ У ЗОНІ 50 КМ":zone==="100"?"ЦІЛЬ У ЗОНІ 100 КМ":"Поза зоною 100 км";$("text").textContent=zone==="100"?"Інформаційна зона спостереження.":"Найближча точкова позиція за оцінкою джерела; незалежно не підтверджена."}
- const style={"20":["#42191b","#e34d53","#ff3b3b"],"50":["#503316","#d28a25","#ff9500"],"100":["#403b17","#c8ad36","#e2c34b"],safe:["#18211c","#315c3e","#49c774"]}[zone];$("status").style.background=style[0];$("status").style.borderColor=style[1];$("dot").style.background=style[2];$("dot").style.boxShadow=`0 0 12px ${style[2]}`;beep(zone);$("updated").textContent="Дані оновлено: "+new Date().toLocaleTimeString("uk-UA")
- }catch(e){consecutiveErrors++;updateHealth();clearStaleTargets();$("title").textContent="Помилка отримання даних";$("text").textContent="Не вдалося оновити NEPTUN. Повторна спроба автоматично.";$("updated").textContent="Остання спроба: "+new Date().toLocaleTimeString("uk-UA");$("movement").textContent="Дані можуть бути застарілими";$("dataAudit").textContent="Помилка запиту. Перевіряйте офіційні повідомлення; дані про цілі можуть бути недоступні."}finally{requestInFlight=false}}
+ const style={"20":["#42191b","#e34d53","#ff3b3b"],"50":["#503316","#d28a25","#ff9500"],"100":["#403b17","#c8ad36","#e2c34b"],safe:["#18211c","#315c3e","#49c774"]}[zone];$("status").style.background=style[0];$("status").style.borderColor=style[1];$("dot").style.background=style[2];$("dot").style.boxShadow=`0 0 12px ${style[2]}`;beep(zone);
+ const hasLocalReports=zoneReports[2].length>0;
+ $("title").textContent=hasLocalReports?'Є додаткові повідомлення у зонах':noGeoReports?'У зонах повідомлень немає · є повідомлення без визначеної зони':outsideReports.length?'У зонах повідомлень немає · є повідомлення поза зонами':'Додаткових повідомлень немає';
+ $("status").style.background=hasLocalReports?'#403b17':'#202b38';
+ $("status").style.borderColor=hasLocalReports?'#c8ad36':'#60718a';
+ $("updated").textContent="Дані оновлено: "+new Date().toLocaleTimeString("uk-UA")
+ }catch(e){consecutiveErrors++;updateHealth();clearStaleTargets();[20,50,100].forEach(r=>$("count"+r).textContent="—");$("status").style.background="#302b20";$("status").style.borderColor="#a78b52";$("title").textContent="Помилка отримання даних";$("text").textContent="Не вдалося оновити NEPTUN. Повторна спроба автоматично.";$("updated").textContent="Остання спроба: "+new Date().toLocaleTimeString("uk-UA");$("movement").textContent="Дані можуть бути застарілими";$("dataAudit").textContent="Помилка запиту. Перевіряйте офіційні повідомлення; дані про цілі можуть бути недоступні."}finally{requestInFlight=false}}
 map.on("zoomend",()=>{if(lastThreats.length&&Date.now()-lastSuccessAt<=90000)drawTargets(lastThreats)});update();setInterval(()=>{if(!document.hidden)update()},30000);
 
 
@@ -1994,12 +1999,15 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
   const widget = $('community381');
   const diagnostics = $('dev421').querySelector('.dev-body');
   panel.querySelector('.panel-heading').after(widget);
-  widget.querySelector('summary').textContent = 'Повітряна тривога в громаді';
-  diagnostics.append($('localAlert589'), $('civilWarning'));
+  widget.querySelector('summary').textContent = 'Доброславська громада · додатковий віджет';
+  widget.open = false;
+  widget.before($('localAlert589'));
+  $('localAlert589').querySelector('h2').textContent = 'Повітряна тривога · Доброславська громада';
+  diagnostics.append($('civilWarning'));
   $('reportPanel').querySelector('summary').textContent = 'Останні повідомлення';
   const zones = panel.querySelector('.counts');
   const label = document.createElement('div');
-  label.textContent = 'Орієнтовні повідомлення за зонами';
+  label.textContent = 'Додаткові повідомлення за зонами';
   label.style.fontSize = '12px';
   $('status').before(label, zones);
 })();
@@ -2154,7 +2162,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 </script>
 <style>
 #phoneTop,#phoneNav,#phonePower[hidden]{display:none}
-@media(max-width:650px){
+@media(max-width:650px), (max-width:950px) and (max-height:500px) and (pointer:coarse){
  body.phone-layout > header,body.phone-layout > footer,body.phone-layout > .notice,
  body.phone-layout > .toolbar,body.phone-layout #mainPanel:not(.phone-open){display:none!important}
  body.phone-layout #map{top:var(--phone-top,94px)!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;min-height:0!important}
@@ -2194,7 +2202,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 </div>
 <script>
 (() => {
- const media=matchMedia('(max-width:650px)');
+ const media=matchMedia('(max-width:650px), (max-width:950px) and (max-height:500px) and (pointer:coarse)');
  const top=$('phoneTop'), panel=$('mainPanel'), power=$('phonePower');
  const powerButton=$('phonePowerButton'), more=$('phoneMoreButton');
  const box=$('communityNotices'), cards=$('communityNoticeCards');
@@ -2308,4 +2316,19 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 </script>
 <script>
 
-</script></body></html>
+</script><style id="layout5839">
+#localAlert589 h2,#local589Main,#community381 summary,#phoneAlert{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.4}
+#localAlert589 h2{font-size:14px;font-weight:750}
+#localAlert589 h2::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#d6b366;margin-right:6px}
+#localAlert589[data-state=red] h2::before{background:#ff414d}#localAlert589[data-state=yellow] h2::before{background:#ffe04a}#localAlert589[data-state=clear] h2::before{background:#49c774}
+#mainPanel .panel-heading{flex-wrap:wrap}#mainPanel .place{min-width:0;overflow-wrap:anywhere}#mainPanel .panel-heading .panel-actions{flex-wrap:wrap}
+#mainPanel #status #distance,#mainPanel #status #movement,#mainPanel #status #details{display:none!important}
+#mainPanel #status h2{overflow-wrap:anywhere;color:#fff}
+@media(min-width:651px) and (max-width:1180px){body:not(.phone-layout) .toolbar{left:350px;right:10px;max-width:none;justify-content:flex-end;gap:5px}body:not(.phone-layout) #mainPanel{left:10px;top:calc(var(--tablet-header,92px) + 10px);width:320px!important;max-height:calc(100dvh - var(--tablet-header,92px) - 65px)!important}body:not(.phone-layout) .toolbar button,body:not(.phone-layout) .toolbar>a{min-height:40px}body:not(.phone-layout) .toolbar .ui-menu-pop{max-width:calc(100vw - 30px)}}
+body.phone-layout #phoneNav button{white-space:normal;overflow-wrap:anywhere;line-height:1.15;min-width:0}body.phone-layout #phoneTools>button{min-height:44px;white-space:normal}body.phone-layout #phoneAlert{font-size:14px}body.phone-layout #phoneTop{max-height:40dvh}body.phone-layout #mainPanel.phone-open{bottom:auto!important}
+</style><script id="ui5839">
+(()=>{const box=$('localAlert589'),dot=$('dot'),nav=$('phoneNav');
+function sync(){const state=box.dataset.state;const color={red:'#ff414d',yellow:'#ffe04a',clear:'#49c774',unknown:'#d6b366'}[state]||'#d6b366';dot.style.background=color;dot.style.boxShadow='0 0 10px '+color;}
+new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['data-state']});new MutationObserver(()=>{const color={red:'#ff414d',yellow:'#ffe04a',clear:'#49c774',unknown:'#d6b366'}[box.dataset.state]||'#d6b366';if(dot.style.background!==color && dot.style.background!==('rgb('+parseInt(color.slice(1,3),16)+', '+parseInt(color.slice(3,5),16)+', '+parseInt(color.slice(5,7),16)+')'))sync();}).observe(dot,{attributes:true,attributeFilter:['style']});sync();
+const header=document.querySelector('header');new ResizeObserver(()=>{if(header.offsetHeight)document.body.style.setProperty('--tablet-header',header.offsetHeight+'px')}).observe(header);
+})();</script></body></html>
