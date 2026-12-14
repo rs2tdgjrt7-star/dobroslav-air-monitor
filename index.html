@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.46</title>
+<title>Доброслав — повітряна обстановка 5.8.47</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.46</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.47</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2087,14 +2087,22 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 #communityNoticesHeading:not([hidden]){display:block;margin-bottom:8px}
 #communityNotices a{color:#8ac8ff}
 #communityNotices article.weather-notice{border-color:#7abce9}
-.map-weather{margin:6px 0;font-size:12px;line-height:1.35}
+.map-weather{position:absolute;z-index:800;top:var(--weather-top,8px);right:12px;
+ width:max-content;max-width:min(290px,calc(100% - 24px));max-height:min(36vh,240px);
+ overflow:auto;overscroll-behavior:contain;font-size:12px;line-height:1.35;
+ color:#f5f8fc;background:#15243a;border:1px solid #60748d;border-radius:10px;padding:3px 6px;
+ box-shadow:0 2px 8px #0006}
+.map-weather a{color:#9dd4ff}
+body.day-mode .map-weather{color:#19354b;background:#edf5ff}
+body.day-mode .map-weather a{color:#07599d}
+body.phone-layout .map-weather{top:8px;right:8px;max-width:min(245px,calc(100% - 16px))}
+
 .map-weather details{padding:6px 8px;border:1px solid #5a7895;border-radius:9px;margin:4px 0}
 .map-weather details.weather-alerts{border-color:#e0ae45}
 .map-weather details.weather-alerts summary{color:#ffe0a4}
-body.day-mode #mainPanel .map-weather details.weather-alerts summary{color:#644600}
+body.day-mode .map-weather details.weather-alerts summary{color:#644600}
 .map-weather summary{cursor:pointer;font-weight:700}
 .map-weather p{margin:5px 0;overflow-wrap:anywhere}
-#mainPanel.collapsed .map-weather,body.phone-layout #mainPanel .map-weather{display:none}
 .map-weather article+article{border-top:1px solid #62758b;margin-top:6px;padding-top:6px}
 .community-notice-marker{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;min-height:44px;margin:-65px 0 0 0;transform:translateX(-50%);background:#172536;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;box-shadow:0 2px 6px #0008;font-size:18px}
 .community-notice-anchor:focus-visible .community-notice-marker{outline:3px solid #72b9ff;outline-offset:2px}
@@ -2179,7 +2187,7 @@ body.day-mode #mainPanel .map-weather details.weather-alerts summary{color:#6446
  return card;
  }
  const weatherPanels = [];
- function mountWeather(anchor) {
+ function mountWeather() {
    const panel = document.createElement('section');
    panel.className = 'map-weather';
    panel.setAttribute('aria-label', 'Погода й погодні попередження');
@@ -2199,16 +2207,25 @@ body.day-mode #mainPanel .map-weather details.weather-alerts summary{color:#6446
    const warningsBody = document.createElement('div');
    warnings.append(warningsLabel, warningsBody);
    panel.append(conditions, warnings);
-   anchor.after(panel);
+   const mapContainer = map.getContainer();
+   mapContainer.append(panel);
+   L.DomEvent.disableClickPropagation(panel);
+   L.DomEvent.disableScrollPropagation(panel);
+   panel.addEventListener('keydown', event => event.stopPropagation());
+   const toolbar = document.querySelector('.toolbar');
+   function positionWeather() {
+     const bottom = toolbar.getBoundingClientRect().bottom;
+     const mapTop = mapContainer.getBoundingClientRect().top;
+     panel.style.setProperty('--weather-top', Math.max(8, Math.ceil(bottom - mapTop + 8)) + 'px');
+   }
+   const layout = new ResizeObserver(positionWeather);
+   layout.observe(toolbar);
+   layout.observe(mapContainer);
+   window.addEventListener('resize', positionWeather);
+   positionWeather();
    weatherPanels.push({ conditionsLabel, conditionsBody, warnings, warningsLabel, warningsBody });
  }
- mountWeather($('localAlert589'));
- document.addEventListener('DOMContentLoaded', () => {
-   mountWeather($('phoneAlert'));
-   warningSignature = '';
-   render();
-   refreshConditions();
- });
+ mountWeather();
  let warningSignature = '';
  function renderWeatherWarnings(current) {
    const warnings = current.filter(isWeather);
@@ -2334,7 +2351,7 @@ body.day-mode #mainPanel .map-weather details.weather-alerts summary{color:#6446
  const r=await fetch('https://dobroslav-emergency-api.gw85rpjd2z.workers.dev/messages',{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('API');const j=await r.json();if(j.ok!==true||!Array.isArray(j.messages))throw Error('Формат');
  records=j.messages.filter(m=>m&&m.status==='active'&&typeof m.settlement==='string'&&typeof m.title==='string');for(const m of records)if(m.settlement!=='Уся громада')places.add(m.settlement);options();loaded=true;failed=false;
  }catch{failed=true;}finally{clearTimeout(timer);busy=false;render();}}
- town.onchange=()=>{saved=town.value;try{localStorage.setItem(key,saved);}catch{}render();};window.addEventListener('dobroslav:refresh',refresh);document.addEventListener('visibilitychange',refresh);setInterval(()=>{if(!document.hidden&&records.some(isWeather))render();refresh();refreshConditions();},30000);refresh();
+ town.onchange=()=>{saved=town.value;try{localStorage.setItem(key,saved);}catch{}render();};window.addEventListener('dobroslav:refresh',refresh);document.addEventListener('visibilitychange',refresh);setInterval(()=>{if(!document.hidden&&records.some(isWeather))render();refresh();refreshConditions();},30000);refresh();refreshConditions();
 })();
 </script>
 <style>
