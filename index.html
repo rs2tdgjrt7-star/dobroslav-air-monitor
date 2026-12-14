@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.41</title>
+<title>Доброслав — повітряна обстановка 5.8.42</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.41</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.42</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -1516,6 +1516,9 @@ function updateEvents5811(){
 #powerDialog5815 .pw-section-title{font-size:14px;font-weight:750;margin:18px 0 9px}
 #powerDialog5815 .pw-timeline{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:1px;border-radius:10px;overflow:hidden;background:#26384d;height:37px}
 #powerDialog5815 .pw-segment{min-width:0;background:#658a82}#powerDialog5815 .pw-segment.off{background:#e3a55e}#powerDialog5815 .pw-segment.maybe{background:#9c91b9}
+#powerDialog5815 .pw-timeline{position:relative}
+#powerDialog5815 .pw-now{position:absolute;top:0;bottom:0;width:3px;background:white;box-shadow:0 0 0 1px #172438;pointer-events:none;z-index:2;transform:translateX(-1px)}
+#powerDialog5815 .pw-revised{box-shadow:inset 0 0 0 2px #fff;}
 #powerDialog5815 .pw-axis{display:flex;justify-content:space-between;color:#a9bed6;font-size:11px;margin-top:5px;font-variant-numeric:tabular-nums}
 #powerDialog5815 .pw-legend{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:10px;font-size:12px;color:#c5d4e5}
 #powerDialog5815 .pw-key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:#658a82}#powerDialog5815 .pw-key.off{background:#e3a55e}#powerDialog5815 .pw-key.maybe{background:#9c91b9}
@@ -1555,6 +1558,7 @@ body.day-mode #powerDialog5815 .pw-legend{color:#425b75}body.day-mode #powerDial
 <div aria-label="Добова шкала електропостачання" class="pw-timeline" id="pwTimeline"></div>
 <div class="pw-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
 <div class="pw-legend"><span><i class="pw-key"></i>Світло за графіком</span><span><i class="pw-key off"></i>Відключення</span><span><i class="pw-key maybe"></i>Можливе відключення</span></div>
+<p class="pw-muted">Біла вертикальна лінія — поточний час; біла рамка — період останньої зафіксованої зміни.</p>
 <div class="pw-section-title">Періоди за графіком</div>
 <div aria-label="Години за графіком" id="powerRows5815"></div>
 <section class="pw-change pw-tile" id="powerChange5826" aria-live="polite" hidden>
@@ -1595,6 +1599,8 @@ body.day-mode #powerDialog5815 .pw-legend{color:#425b75}body.day-mode #powerDial
  }
  function validate(p){if(p?.ok!==true||!Array.isArray(p.dates)||typeof p.sourceUpdatedAt!=='string'||!Number.isFinite(Date.parse(p.fetchedAt)))throw Error('payload');
   p.dates.forEach(d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Number.isFinite(Date.parse(d.date+'T12:00:00Z')))throw Error('date');for(const g of ['3.1','3.2'])intervals(d.groups?.[g]);});return p;}
+ const tomorrow=()=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);};
+ function freshness(){const m=/^(\d{2})\.(\d{2})\.(\d{4})/.exec(payload?.sourceUpdatedAt||'');return failure||Date.now()-lastSuccess>600000||Date.now()-Date.parse(payload?.fetchedAt)>600000||!m||m[3]+'-'+m[2]+'-'+m[1]!==today();}
  const labels={on:'Світло за графіком',off:'Відключення за графіком',maybe:'Можливе відключення'};
  const revisionKey='dobroslav-power-revisions-v1';
  const revisionBlock=document.getElementById('powerChange5826');
@@ -1666,6 +1672,7 @@ body.day-mode #powerDialog5815 .pw-legend{color:#425b75}body.day-mode #powerDial
    if(item.from==='on'&&item.to==='off')description='відключення додано';
    row.textContent=clock(item.start)+'–'+clock(item.end)+' — '+description;
    revisionRows.append(row);
+   for(let i=0;i<48;i++)if(i*30>=item.start&&i*30<item.end)timeline.children[i]?.classList.add('pw-revised');
   }
  }
  function render(){
@@ -1673,7 +1680,7 @@ body.day-mode #powerDialog5815 .pw-legend{color:#425b75}body.day-mode #powerDial
   rows.replaceChildren();timeline.replaceChildren();status.dataset.error=String(failure);current.textContent='Немає підтверджених даних';next.textContent='Невідомо';
   revisionBlock.hidden=true;
   if(!payload){status.textContent=failure?'Не вдалося отримати графік ДТЕК. Перевірте офіційний сайт.':'Завантаження графіка…';return;}
-  const d=payload.dates.find(x=>x.date===selectedDate),old=Date.now()-lastSuccess>10*60000;
+  const d=payload.dates.find(x=>x.date===selectedDate),old=Date.now()-lastSuccess>10*60000||Date.now()-Date.parse(payload.fetchedAt)>10*60000;
   const m=/^(\d{2})\.(\d{2})\.(\d{4})/.exec(payload.sourceUpdatedAt),sourceDay=m?m[3]+'-'+m[2]+'-'+m[1]:null;
   const outdated=sourceDay!==today();status.dataset.error=String(failure||old||outdated||!d);
   if(failure||old)status.textContent='Не вдалося оновити дані. Показано останній отриманий графік, який міг змінитися.';
@@ -1687,11 +1694,12 @@ body.day-mode #powerDialog5815 .pw-legend{color:#425b75}body.day-mode #powerDial
     const range=document.createElement('b');range.textContent=clock(item.start)+' – '+clock(item.end);
     const label=document.createElement('span'),dot=document.createElement('i');dot.className='pw-dot';dot.setAttribute('aria-hidden','true');
     label.append(dot,document.createTextNode(labels[item.state]));row.append(range,label);rows.append(row);}
+   if(selectedDate===today()){const marker=document.createElement('i');marker.className='pw-now';marker.style.left=(kyivMinutes()/1440*100)+'%';marker.title='Поточний час: '+clock(kyivMinutes());timeline.append(marker);}
    if(selectedDate===today()&&!failure&&!old&&!outdated){
     const now=kyivMinutes(),active=periods.find(x=>x.start<=now&&x.end>now),upcoming=periods.find(x=>x.start>now);
     current.textContent=active?labels[active.state]:'Графік завершився';
     if(upcoming){const mins=upcoming.start-now;next.textContent=clock(upcoming.start)+' · '+labels[upcoming.state]+' (через '+(mins>=60?Math.floor(mins/60)+' год '+mins%60+' хв':mins+' хв')+')';}
-    else next.textContent='До кінця доби змін немає';
+    else {const td=payload.dates.find(x=>x.date===tomorrow());const tp=td?intervals(td.groups[group]):[];const change=tp.find(x=>x.state!==active?.state);next.textContent=change?'Завтра '+clock(change.start)+' · '+labels[change.state]:td?'До кінця завтрашньої доби змін за графіком немає':'До кінця доби змін немає; графік на завтра відсутній';}
    }else if(selectedDate!==today()){current.textContent='Обрана інша дата';next.textContent='Дивіться добову шкалу';}
   }
   renderScheduleChange(d);
@@ -1707,8 +1715,10 @@ body.day-mode #powerDialog5815 .pw-legend{color:#425b75}body.day-mode #powerDial
  function shareText(){if(!payload)return null;const d=payload.dates.find(x=>x.date===selectedDate);if(!d)return null;
   const lines=['Графік електропостачання ДТЕК','Черга '+group+' · '+displayDate(d.date),''];
   for(const p of intervals(d.groups[group]))lines.push(clock(p.start)+'–'+clock(p.end)+' — '+labels[p.state]);
+  if(freshness())lines.unshift('УВАГА: актуальність графіка не підтверджена. Перевірте ДТЕК.','');
   lines.push('','Оновлення ДТЕК: '+payload.sourceUpdatedAt,'Увага: графік може змінюватися; аварійні та екстрені відключення не враховано.','https://www.dtek-oem.com.ua/ua/shutdowns');return lines.join('\n');}
  document.getElementById('pwShare').addEventListener('click',async()=>{const txt=shareText();if(!txt){status.textContent='Немає графіка для поширення.';return;}
+  if(freshness()&&!confirm('Актуальність графіка не підтверджена. Поширити з попередженням?'))return;
   try{if(navigator.share)await navigator.share({title:'Графік світла · Доброслав',text:txt});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(txt);status.textContent='Графік скопійовано. Його можна вставити у Viber.';}else{const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();document.execCommand('copy');t.remove();status.textContent='Графік скопійовано.';}}catch(e){if(e?.name!=='AbortError')status.textContent='Не вдалося поділитися. Спробуйте ще раз.';}});
  open.addEventListener('click',()=>{if(!dialog.open)dialog.showModal();open.setAttribute('aria-expanded','true');if(payload)updateDates();render();load();});
  dialog.addEventListener('close',()=>{open.setAttribute('aria-expanded','false');open.focus();});
