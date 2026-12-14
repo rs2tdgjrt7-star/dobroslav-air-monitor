@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.40</title>
+<title>Доброслав — повітряна обстановка 5.8.41</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.40</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.41</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -309,7 +309,7 @@ const trailLayer=L.layerGroup().addTo(map);
 const targetLayer=L.layerGroup().addTo(map);
 const ALERTS_URL='https://dobroslav-air-monitor-api.gw85rpjd2z.workers.dev/alerts';
 const OBLASTS=['Автономна Республіка Крим','Волинська область','Вінницька область','Дніпропетровська область','Донецька область','Житомирська область','Закарпатська область','Запорізька область','Івано-Франківська область','м. Київ','Київська область','Кіровоградська область','Луганська область','Львівська область','Миколаївська область','Одеська область','Полтавська область','Рівненська область','м. Севастополь','Сумська область','Тернопільська область','Харківська область','Херсонська область','Хмельницька область','Черкаська область','Чернівецька область','Чернігівська область'];
-const alertCodes=new Map();let alertsUpdatedAt=0,alertsRequestBusy=false;
+const alertCodes=new Map();let alertsUpdatedAt=0,alertsReceivedAt=0,alertsRequestBusy=false;
 // 5.8.11 — місцеві статуси AlarmMap, незалежні від обласного A/P.
 const LOCAL589_URL = 'https://dobroslav-air-monitor-api.gw85rpjd2z.workers.dev/ukrainealarm-alerts';
 const LOCAL589_CODES = {
@@ -567,8 +567,10 @@ async function loadBorders(){try{const r=await fetch('https://raw.githubusercont
 async function updateAlerts(){if(alertsRequestBusy)return;alertsRequestBusy=true;try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);let response;try{response=await fetch(ALERTS_URL,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);response=await response.json()}finally{clearTimeout(timer)}
 const codes=typeof response.statuses==='string'?response.statuses:typeof response==='string'?response:null;
 if(!codes||codes.length!==OBLASTS.length||/[^ARYPN]/.test(codes))throw Error('Некоректний формат статусів');
-alertCodes.clear();[...codes].forEach((c,i)=>alertCodes.set(i,c));alertsUpdatedAt=Date.now();renderOblastAlerts580();
-const od=alertCodes.get(15);setOblastState(od);v30UpdateRegion(od);$('alertState').textContent=`alerts.in.ua · оновлено ${new Date().toLocaleTimeString('uk-UA')}`;
+const stamp=Date.parse(response.updatedAt),age=Date.now()-stamp;
+if(!Number.isFinite(stamp)||age < -30000||age > 150000)throw Error("Відповідь alerts.in.ua застаріла або без часу");
+alertCodes.clear();[...codes].forEach((c,i)=>alertCodes.set(i,c));alertsUpdatedAt=stamp;alertsReceivedAt=Date.now();renderOblastAlerts580();
+const od=alertCodes.get(15);setOblastState(od);v30UpdateRegion(od);$('alertState').textContent=`alerts.in.ua · отримано сервером ${new Date(alertsUpdatedAt).toLocaleTimeString('uk-UA')}`;
 }catch(e){alertsUpdatedAt=0;alertCodes.clear();renderOblastAlerts580();$('alertState').textContent='alerts.in.ua: дані недоступні';setOblastState(null,'статус невідомий');v30UpdateRegion(null);}finally{alertsRequestBusy=false}}
 updateAlerts();setInterval(()=>{if(!document.hidden)updateAlerts()},30000);
 setInterval(()=>{if(alertsUpdatedAt&&Date.now()-alertsUpdatedAt>150000){$('alertState').textContent='alerts.in.ua: дані застарілі';setOblastState(null,'дані застарілі');v30UpdateRegion(null);alertCodes.clear();renderOblastAlerts580()}},15000);
@@ -1325,7 +1327,7 @@ body.day-mode #refresh583Feedback{color:#20344b}
    const started=Date.now();
    const results=await Promise.allSettled([update(),updateAlerts(),updateLocal589(),updateEvents5811()]);
    const targetsOk=lastSuccessAt>=started;
-   const alertsOk=alertsUpdatedAt>=started;
+   const alertsOk=alertsReceivedAt>=started && alertsUpdatedAt>0 && Date.now()-alertsUpdatedAt<=150000;
    const localOk=local589Fresh()&&local589ReceivedAt>=started;
    // 5.8.11: force Leaflet informational overlays to redraw after a manual refresh.
    // Preserve zoom and center; never manufacture new locations or alter API data.
@@ -1345,7 +1347,7 @@ body.day-mode #refresh583Feedback{color:#20344b}
     }
    }
    const state=targetsOk&&alertsOk&&localOk?'Повідомлення, області й місцеві статуси оновлено':targetsOk?'Оновлено повідомлення; статуси тривог недоступні':alertsOk?'Оновлено тривоги; повідомлення недоступні':'Не вдалося отримати нові дані';
-   feedback.textContent=state+(localOk?' · AlarmMap оновлено':' · AlarmMap недоступний')+(targetsOk?' · позначки перемальовано (їхні координати можуть залишитися незмінними)':' · позначки не оновлено')+' · '+(events5811Error?'повідомлення AlarmMap недоступні':'повідомлення AlarmMap перевірено')+' · '+fmt(Date.now())+(results.some(r=>r.status==='rejected')?' · Помилка запиту':'');
+   feedback.textContent=state+(localOk?' · UkraineAlarm перевірено':' · UkraineAlarm недоступний')+(targetsOk?' · позначки перемальовано (їхні координати можуть залишитися незмінними)':' · позначки не оновлено')+' · '+(events5811Error?'повідомлення AlarmMap недоступні':'повідомлення AlarmMap перевірено')+' · '+fmt(Date.now())+(results.some(r=>r.status==='rejected')?' · Помилка запиту':'');
    window.dispatchEvent(new Event('dobroslav:refresh'));
   }catch(e){feedback.textContent='Помилка оновлення: '+(e&&e.message?e.message:'невідома');}
   finally{busy=false;button.disabled=false;button.textContent='Оновити зараз';render();if(queued){queued=false;setTimeout(refresh,0)}}
