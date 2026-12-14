@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.45</title>
+<title>Доброслав — повітряна обстановка 5.8.46</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.45</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.46</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -1282,10 +1282,10 @@ body.day-mode #v452Log div{border-color:#b3c5d6}
 </script>
 <style>
 .target-icon,.target-icon svg{width:34px!important;height:34px!important}.target-icon{transform-origin:17px 17px!important}.target-label{left:38px!important}
-#refresh580Time,#release580{margin:8px 0;padding:9px;border:1px solid #60748d;border-radius:10px;background:#15243a;color:#e8f1ff;font-size:12px;line-height:1.5}
+#refresh580Time{margin:8px 0;padding:9px;border:1px solid #60748d;border-radius:10px;background:#15243a;color:#e8f1ff;font-size:12px;line-height:1.5}
 #official580{display:block;margin-top:8px;padding:8px;border:1px solid #7db8ff;border-radius:9px;color:#c5e1ff;text-align:center}
 .type580{display:inline-flex;align-items:center;gap:7px;margin:4px 10px 4px 0}.type580 svg{width:30px;height:30px;flex:none}
-body.day-mode #refresh580Time,body.day-mode #release580{background:#e4edf6;color:#20344b}
+body.day-mode #refresh580Time{background:#e4edf6;color:#20344b}
 #refresh583Feedback{margin:5px 0 9px;padding:7px 9px;color:#dbeafe;font-size:12px;line-height:1.4}
 body.day-mode #refresh583Feedback{color:#20344b}
 </style>
@@ -1294,10 +1294,6 @@ body.day-mode #refresh583Feedback{color:#20344b}
 (()=>{
  const host=document.getElementById('mainPanel'),button=document.getElementById('refreshData580');
  const time=document.createElement('div');time.id='refresh580Time';time.setAttribute('role','status');host.querySelector('.panel-heading').after(time);
- const box=document.createElement('details');box.id='release580';
- box.innerHTML='<summary><b>Версія 5.8.16 · компактна бокова панель</b></summary><p>«Оновити зараз» отримує дані без перезавантаження й скидання ввімкненого звуку. «↻ Версія» завантажує нову версію сторінки. Автооновлення основних даних — 30 с у видимій вкладці. Safari може призупиняти вкладку у фоні.</p><p>Червоний: R або активна тривога в усій області (A); жовтий: Y або часткова тривога (P). Для A/P тип загрози невідомий, колір не означає підтвердження ракетної чи дронової загрози. P — жовтий пунктир: тривога лише в частині області, не підтвердження тривоги в Доброславі. Білий — у джерелі немає активної обласної тривоги; сірий — дані невідомі. Обласний статус не визначає автоматично статус Доброслава.</p><div id="types580"></div><p>Кола 20 / 50 / 100 км та наявні джерела збережені. Детальність залежить від доступних даних; нові цілі без джерела не створюються. FPV — лише класифікація джерела, не незалежне підтвердження типу.</p><p>Місцеві статуси й звукові переходи використовують UkraineAlarm для Доброславської громади з урахуванням Одеського району та області. Березівський район не активує звук громади. Помилки та застарілі відповіді не означають відбою. Голосові MP3 збережені без змін, нічний режим вимкнений.</p><a id="official580" href="https://map.ukrainealarm.com/" target="_blank" rel="noopener noreferrer">Офіційна карта повітряних загроз ↗</a>';
- host.appendChild(box);
- document.getElementById('types580').innerHTML=[['uav','БпЛА'],['jet','Реактивний БпЛА'],['fpv','FPV'],['missile','Ракета'],['ballistic','Балістична загроза'],['aircraft','Літак / МіГ-31К'],['bomb','Авіабомба'],['unknown','Невідомий тип']].map(([type,label])=>'<span class="type580">'+targetSvg({type})+'<span>'+label+'</span></span>').join('');
  document.getElementById('s453Night').closest('label').hidden=true;
  let busy=false,queued=false;
  const fmt=t=>t?new Date(t).toLocaleTimeString('uk-UA'):'ще немає';
@@ -1375,7 +1371,6 @@ body.day-mode #localAlert589{background:#e6eef7;color:#172b44}body.day-mode #loc
  if(alertsVisible)local589Layer.addTo(map);
  $('toggleAlerts').addEventListener('click',()=>{if(alertsVisible)local589Layer.addTo(map);else map.removeLayer(local589Layer)});
  map.attributionControl.addAttribution('Межі: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://www.ukrainealarm.com/" target="_blank" rel="noopener">AlarmMap</a>');
- const release=$('release580');if(release){const p=document.createElement('p');p.textContent='На Одещині заливка області замінена контурами районів та громади. Одеський район і Доброславська громада мають окремі відповіді API. Окремий статус Березівського району поки не підключено. Для решти районів, зокрема Березівського, окремий статус не підключено: сірий пунктир означає невідомі дані; тривога на всю область враховується. Рівень 3 позначено червоним пунктиром та окремим текстом.';release.appendChild(p)}
  renderLocal589();updateLocal589();
  setInterval(()=>{if(!document.hidden)updateLocal589()},30000);
  setInterval(renderLocal589,5000);
@@ -1408,8 +1403,6 @@ body.day-mode #localAlert589 #refresh580Time[data-warning="true"]{color:#854a00}
  dev.appendChild(details);
  for(const id of ['refresh583Feedback','updated','v452Box']){const el=$(id);if(el)dev.appendChild(el)}
  box.appendChild($('refresh580Time'));
- const release=$('release580');
- const p=document.createElement('p');p.textContent='5.8.11: бокову панель скорочено до статусу громади та короткого часу оновлення. Статуси Одеського району, громади та області доступні у «Додатково»; місцеві контури також доступні натисканням на карту. При недоступних або застарілих даних з’являється попередження. Логіка тривог, позначки, кола та чоловічі голосові MP3 збережені.';release.appendChild(p);
 })();
 </script>
 <style>
@@ -1489,7 +1482,6 @@ function updateEvents5811(){
   feed.innerHTML='<summary id="events5811Summary">Повідомлення AlarmMap · перевіряємо…</summary><div id="events5811List" role="status"></div><div class="alarm5811-note"><a href="https://alarmmap.online/ua/atu/odeska-oblast/odeskij-rayon/dobroslavska-terytorialna-hromada" target="_blank" rel="noopener noreferrer">Відкрити AlarmMap для громади ↗</a></div>';
   local.after(general,feed);
   const oblast=document.createElement('div');oblast.id='local5811Oblast';$('local589Details5810').insertBefore(oblast,$('local589District'));
-  const release=$('release580');const uaNote=document.createElement('p');uaNote.textContent='5.8.16: місцеві тривоги UkraineAlarm — громада 959, Одеський район 104, область 18. Червоний має пріоритет. Невідомий рівень не означає відбою. Час відповіді API не є часом початку тривоги. Повідомлення AlarmMap залишаються окремим джерелом.';release.appendChild(uaNote);const p=document.createElement('p');p.textContent='5.8.11: підключено формат Worker 4.5.3. Область, Одеський район і громада перевіряються окремо; Березівський район не підключений. Додано інші типи ситуацій і локальні текстові повідомлення AlarmMap. Для повідомлень діє обмеження 5 хвилин. Дані джерела можуть кешуватися: ситуації до 60 с, повідомлення до 120 с. Рухомі цілі AlarmMap не підключені.';release.appendChild(p);
   window.addEventListener('dobroslav:local-alert',renderAlarm5811);
   updateEvents5811();renderLocal589();
   setInterval(()=>{if(!document.hidden)updateEvents5811()},30000);
