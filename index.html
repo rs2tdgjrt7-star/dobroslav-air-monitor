@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.42</title>
+<title>Доброслав — повітряна обстановка 5.8.43</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.42</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.43</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -1817,14 +1817,22 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 .nearby-label [data-level="Y"] { color:#795400 }
 .nearby-label [data-level="R"] { color:#9b1729 }
 .nearby-label [data-level="unknown"] { color:#563881 }
-@media(max-width:650px) { .nearby-label .nearby-community-label { display:none } }
+@media(max-width:650px) { .nearby-label .nearby-community-label:not([data-level]) { display:none } }
+.nearby-label [data-level] { background:#15253a; color:#fff; text-shadow:none; border:2px solid #baa1ff; border-radius:8px; padding:3px 6px }
+.nearby-label [data-level="Y"] { color:#ffe04a; border-color:#ffe04a }
+.nearby-label [data-level="R"] { color:#ffd6d9; border-color:#ff6571 }
+#nearbyStatus, #zoneWarning { padding:8px; margin:6px 0; border:1px solid #61bbd3; border-radius:9px; font-size:13px; font-weight:650 }
+#zoneWarning, #mainPanel .count[data-warning] { border:1px solid #e0ae45 }
+#mainPanel.collapsed #nearbyStatus, #mainPanel.collapsed #zoneWarning { display:none }
 </style>
 <script>
 (() => {
   const nearby = [
     { key: 'odesa', official: 'odesaDistrict', name: 'Одеський район', position: [46.64, 30.39], side: 'навколо Доброслава' },
     { key: 'berez', official: 'berezivkaDistrict', name: 'Березівський район', position: [47.17, 30.68], side: 'на північ від Доброслава' },
-    { key: 'mykolaiv', name: 'Миколаївський район', position: [47.06, 31.59], side: 'на схід і північний схід від Доброслава' }
+    { key: 'mykolaiv', name: 'Миколаївський район', position: [47.06, 31.59], side: 'на схід і північний схід від Доброслава' },
+    { key: 'berezanska', name: 'Березанська громада', position: [46.87, 31.39], side: 'на схід від Доброслава', community: true },
+    { key: 'koblivia', name: 'Коблівська громада', position: [46.63, 31.21], side: 'на південний схід від Доброслава', community: true }
   ];
   const labels = L.layerGroup();
   const panel = document.createElement('details');
@@ -1836,6 +1844,10 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
   const note = document.createElement('small');
   note.textContent = 'Сторона вказує розташування району відносно Доброслава.';
   panel.append(title, list, note);
+  const nearbyStatus = document.createElement('div');
+  nearbyStatus.id = 'nearbyStatus';
+  nearbyStatus.hidden = true;
+  $('localAlert589').after(nearbyStatus);
   $('mainPanel').append(panel);
   let localView = true;
   let districtSnapshot;
@@ -1848,20 +1860,25 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
       interactive: false, keyboard: false }).addTo(labels);
     return label;
   }
-  for (const district of nearby) district.label = addLabel(district.position, district.name, true);
-  addLabel([46.63, 31.21], 'Коблівська громада', false);
-  addLabel([46.87, 31.39], 'Березанська громада', false);
+  for (const district of nearby) district.label = addLabel(district.position, district.name, !district.community);
 
   function render() {
     const snapshotAge = Date.now() - districtSnapshot?.stamp;
     const snapshot = snapshotAge >= -30000 && snapshotAge <= 150000 ? districtSnapshot : null;
+    const oblastCode = alertCodes.get(OBLASTS.indexOf('Миколаївська область'));
+    const oblastStatus = ['P', 'R', 'Y', 'A'].includes(oblastCode) ? alertText(oblastCode) : '';
+    const summaries = oblastStatus ? ['Миколаївська область · ' + oblastStatus] : [];
     const rows = nearby.map(district => {
       const official = district.official ? local589Region(district.official) : null;
       const supplemental = snapshot?.alerts[district.key];
       const active = !!official?.records.length;
       const officialCode = active ? local589Code(district.official) : null;
-      district.label.dataset.level = officialCode || (active ? 'unknown' : '');
-      let status = official ? local589Label(official) + ' · UkraineAlarm' : 'Немає актуального районного статусу UkraineAlarm';
+      const badge = active ? 'Повітряна тривога' : supplemental ? 'Можлива тривога' : '';
+      if (badge) district.label.dataset.level = active ? (officialCode || 'unknown') : 'unknown';
+      else delete district.label.dataset.level;
+      district.label.textContent = badge ? '⚠ ' + district.name + ' · ' + badge : district.name;
+      if (badge && !district.official) summaries.push(district.name + ' · ' + badge + ' (Tryvoha.online)');
+      let status = official ? local589Label(official) + ' · UkraineAlarm' : 'Немає актуального офіційного місцевого статусу';
       let started = NaN;
       if (supplemental) {
         started = Date.parse(supplemental.started_at);
@@ -1879,10 +1896,13 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
     rows.sort((a, b) => Number(b.active) - Number(a.active) ||
       (Number.isFinite(a.started) ? a.started : Infinity) - (Number.isFinite(b.started) ? b.started : Infinity));
     list.replaceChildren(...rows.map(({row}) => row));
+    nearbyStatus.textContent = summaries.join(' • ');
+    nearbyStatus.hidden = !localView || !alertsVisible || !summaries.length;
   }
 
   function showView() {
     panel.hidden = !localView;
+    render();
     const visible = localView && alertsVisible;
     if (visible) labels.addTo(map);
     else map.removeLayer(labels);
@@ -1967,8 +1987,17 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
      const mykolaivOblast=regions.find(r=>r.type==='oblast'&&match(r,'миколаївська область'));
      const mykolaivDistricts=mykolaivOblast ? regions.filter(r=>r.type==='district' &&
        r.oblast_slug===mykolaivOblast.slug && match(r,'миколаївський район')) : [];
+     const communityOf = (name) => {
+       const found = regions.filter(r => ['community', 'hromada'].includes(r.type) &&
+         r.oblast_slug === mykolaivOblast?.slug &&
+         [name + ' громада', name + ' селищна громада', name + ' сільська громада',
+          name + ' територіальна громада', name + ' селищна територіальна громада',
+          name + ' сільська територіальна громада'].includes(norm(r.name_uk || r.name)));
+       return found.length === 1 ? found[0] : null;
+     };
      const nearbyTargets={odesa:targets.odesa,berez:targets.berez,
-       mykolaiv:mykolaivDistricts.length===1?mykolaivDistricts[0]:null};
+       mykolaiv:mykolaivDistricts.length===1?mykolaivDistricts[0]:null,
+       berezanska:communityOf('березанська'),koblivia:communityOf('коблівська')};
      const nearbyAlerts=Object.fromEntries(Object.entries(nearbyTargets).map(([key,region])=>
        [key,region?.slug ? data.alerts.find(alert=>alert.slug===region.slug) : null]));
      window.dispatchEvent(new CustomEvent('dobroslav:nearby-district-alerts',{detail:{stamp,alerts:nearbyAlerts}}));
@@ -2021,7 +2050,25 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
   const label = document.createElement('div');
   label.textContent = 'Додаткові повідомлення за зонами';
   label.style.fontSize = '12px';
-  $('status').before(label, zones);
+  const warning = document.createElement('div');
+  warning.id = 'zoneWarning';
+  warning.setAttribute('role', 'status');
+  warning.hidden = true;
+  $('status').before(warning, label, zones);
+  const distances = [20, 50, 100];
+  const counts = distances.map(distance => $('count' + distance));
+  function renderZoneWarning() {
+    const fresh = lastSuccessAt > 0 && Date.now() - lastSuccessAt <= 90000;
+    const closest = counts.findIndex(count => fresh && Number(count.textContent) > 0);
+    counts.forEach((count, index) => count.parentElement.toggleAttribute('data-warning', index === closest));
+    const message = closest < 0 ? '' : '⚠️ Можлива загроза в зоні до ' + distances[closest] + ' км · за неофіційними повідомленнями';
+    if (warning.textContent !== message) warning.textContent = message;
+    warning.hidden = closest < 0;
+  }
+  const observer = new MutationObserver(renderZoneWarning);
+  counts.forEach(count => observer.observe(count, { childList: true, characterData: true, subtree: true }));
+  setInterval(renderZoneWarning, 5000);
+  renderZoneWarning();
 })();
 </script>
 <style>
