@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.44</title>
+<title>Доброслав — повітряна обстановка 5.8.45</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.44</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.45</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2095,6 +2095,15 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
 #communityNoticesHeading:not([hidden]){display:block;margin-bottom:8px}
 #communityNotices a{color:#8ac8ff}
 #communityNotices article.weather-notice{border-color:#7abce9}
+.map-weather{margin:6px 0;font-size:12px;line-height:1.35}
+.map-weather details{padding:6px 8px;border:1px solid #5a7895;border-radius:9px;margin:4px 0}
+.map-weather details.weather-alerts{border-color:#e0ae45}
+.map-weather details.weather-alerts summary{color:#ffe0a4}
+body.day-mode #mainPanel .map-weather details.weather-alerts summary{color:#644600}
+.map-weather summary{cursor:pointer;font-weight:700}
+.map-weather p{margin:5px 0;overflow-wrap:anywhere}
+#mainPanel.collapsed .map-weather,body.phone-layout #mainPanel .map-weather{display:none}
+.map-weather article+article{border-top:1px solid #62758b;margin-top:6px;padding-top:6px}
 .community-notice-marker{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;min-height:44px;margin:-65px 0 0 0;transform:translateX(-50%);background:#172536;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;box-shadow:0 2px 6px #0008;font-size:18px}
 .community-notice-anchor:focus-visible .community-notice-marker{outline:3px solid #72b9ff;outline-offset:2px}
 .community-map-notices{max-height:min(280px,38vh);overflow:auto;padding-right:6px}
@@ -2177,6 +2186,108 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
  for(const value of weather?[m.settlement,m.description,...(m.started_at?['Початок: '+stamp(m.started_at)]:[]),'Діє до: '+stamp(m.estimated_restore_at),'Джерело: '+(m.source||'Не зазначено')]:[m.settlement,m.description,'Причина: '+(m.reason||'Не визначено'),'Початок: '+stamp(m.started_at),'Прогноз відновлення: '+stamp(m.estimated_restore_at),'Джерело: '+(m.source||'Не зазначено'),'Оновлено: '+stamp(m.updated_at)]){const p=document.createElement('p');p.textContent=value;card.append(p);}
  return card;
  }
+ const weatherPanels = [];
+ function mountWeather(anchor) {
+   const panel = document.createElement('section');
+   panel.className = 'map-weather';
+   panel.setAttribute('aria-label', 'Погода й погодні попередження');
+   const conditions = document.createElement('details');
+   const conditionsLabel = document.createElement('summary');
+   conditionsLabel.textContent = 'Погода · Доброслав';
+   const conditionsBody = document.createElement('p');
+   conditionsBody.textContent = 'Очікуємо дані про погоду.';
+   const provider = document.createElement('a');
+   provider.href = 'https://open-meteo.com/';
+   provider.textContent = 'Open-Meteo';
+   conditions.append(conditionsLabel, conditionsBody, provider);
+   const warnings = document.createElement('details');
+   warnings.className = 'weather-alerts';
+   warnings.hidden = true;
+   const warningsLabel = document.createElement('summary');
+   const warningsBody = document.createElement('div');
+   warnings.append(warningsLabel, warningsBody);
+   panel.append(conditions, warnings);
+   anchor.after(panel);
+   weatherPanels.push({ conditionsLabel, conditionsBody, warnings, warningsLabel, warningsBody });
+ }
+ mountWeather($('localAlert589'));
+ document.addEventListener('DOMContentLoaded', () => {
+   mountWeather($('phoneAlert'));
+   warningSignature = '';
+   render();
+   refreshConditions();
+ });
+ let warningSignature = '';
+ function renderWeatherWarnings(current) {
+   const warnings = current.filter(isWeather);
+   const signature = JSON.stringify([warnings, failed]);
+   if (signature === warningSignature) return;
+   warningSignature = signature;
+   for (const panel of weatherPanels) {
+     panel.warnings.hidden = !warnings.length;
+     const headline = warnings[0]?.title.slice('Погода: '.length);
+     panel.warningsLabel.textContent = headline
+       ? '⚠️ Погода: ' + headline + (warnings.length > 1 ? ' (+' + (warnings.length - 1) + ')' : '')
+       : '';
+     panel.warningsBody.replaceChildren();
+     if (warnings.length && failed) {
+       const note = document.createElement('p');
+       note.textContent = 'Оновлення недоступне. Показано останні отримані попередження.';
+       panel.warningsBody.append(note);
+     }
+     panel.warningsBody.append(...warnings.map(makeCard));
+   }
+ }
+ const weatherCodes = {
+   0:'ясно',1:'переважно ясно',2:'мінлива хмарність',3:'хмарно',45:'туман',48:'туман із памороззю',
+   51:'мряка',53:'мряка',55:'сильна мряка',56:'крижана мряка',57:'крижана мряка',
+   61:'невеликий дощ',63:'дощ',65:'сильний дощ',66:'крижаний дощ',67:'крижаний дощ',
+   71:'невеликий сніг',73:'сніг',75:'сильний сніг',77:'снігові зерна',
+   80:'короткочасний дощ',81:'злива',82:'сильна злива',85:'сніговий заряд',86:'сильний сніговий заряд',
+   95:'гроза',96:'гроза з градом',99:'гроза з градом'
+ };
+ let weatherBusy = false;
+ let nextWeatherFetch = 0;
+ async function refreshConditions() {
+   if (weatherBusy || document.hidden || Date.now() < nextWeatherFetch) return;
+   weatherBusy = true;
+   const controller = new AbortController();
+   const timeout = setTimeout(() => controller.abort(), 10000);
+   try {
+     const options = new URLSearchParams({
+       latitude: DOBROSLAV_LAT, longitude: DOBROSLAV_LON, timeformat: 'unixtime',
+       current: 'temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m'
+     });
+     const response = await fetch('https://api.open-meteo.com/v1/forecast?' + options, {signal:controller.signal});
+     if (!response.ok) throw Error('Погода недоступна');
+     const {current} = await response.json();
+     const age = Date.now() - current?.time * 1000;
+     if (!Number.isFinite(age) || age < -900000 || age > 3600000 || !Number.isFinite(current?.temperature_2m)) {
+       throw Error('Немає актуальних даних');
+     }
+     const temperature = Math.round(current.temperature_2m);
+     const degrees = (temperature > 0 ? '+' : '') + temperature + ' °C';
+     const winds = [
+       Number.isFinite(current.wind_speed_10m) ? 'Вітер ' + Math.round(current.wind_speed_10m) + ' км/год' : '',
+       Number.isFinite(current.wind_gusts_10m) ? 'пориви до ' + Math.round(current.wind_gusts_10m) + ' км/год' : ''
+     ].filter(Boolean);
+     const observedAt = time.format(new Date(current.time * 1000));
+     for (const panel of weatherPanels) {
+       panel.conditionsLabel.textContent = ['Доброслав', degrees, weatherCodes[current.weather_code]].filter(Boolean).join(' · ');
+       panel.conditionsBody.textContent = [...winds, 'Оцінка моделі станом на ' + observedAt].join(' · ');
+     }
+     nextWeatherFetch = Date.now() + 900000;
+   } catch {
+     for (const panel of weatherPanels) {
+       panel.conditionsLabel.textContent = 'Погода · Доброслав';
+       panel.conditionsBody.textContent = 'Поточні погодні дані тимчасово недоступні.';
+     }
+     nextWeatherFetch = Date.now() + 300000;
+   } finally {
+     clearTimeout(timeout);
+     weatherBusy = false;
+   }
+ }
  function renderMarkers(current){
    const groups=new Map();
    for(const m of current){
@@ -2217,6 +2328,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
  function render(){
  cards.replaceChildren();if(!loaded){state.textContent=failed?'Аварійні повідомлення тимчасово недоступні.':'Очікуємо дані…';return;}
  const current=records.filter(weatherIsCurrent);
+ renderWeatherWarnings(current);
  renderMarkers(current);
  const visible=current.filter(m=>!town.value||m.settlement===town.value||m.settlement==='Уся громада');
  const extra=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Ще повідомлень: '+(visible.length-1);extra.append(summary);
@@ -2230,7 +2342,7 @@ body.day-mode #sources5817 .src-meta{color:#4b6276}
  const r=await fetch('https://dobroslav-emergency-api.gw85rpjd2z.workers.dev/messages',{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('API');const j=await r.json();if(j.ok!==true||!Array.isArray(j.messages))throw Error('Формат');
  records=j.messages.filter(m=>m&&m.status==='active'&&typeof m.settlement==='string'&&typeof m.title==='string');for(const m of records)if(m.settlement!=='Уся громада')places.add(m.settlement);options();loaded=true;failed=false;
  }catch{failed=true;}finally{clearTimeout(timer);busy=false;render();}}
- town.onchange=()=>{saved=town.value;try{localStorage.setItem(key,saved);}catch{}render();};window.addEventListener('dobroslav:refresh',refresh);document.addEventListener('visibilitychange',refresh);setInterval(()=>{if(!document.hidden&&records.some(isWeather))render();refresh();},30000);refresh();
+ town.onchange=()=>{saved=town.value;try{localStorage.setItem(key,saved);}catch{}render();};window.addEventListener('dobroslav:refresh',refresh);document.addEventListener('visibilitychange',refresh);setInterval(()=>{if(!document.hidden&&records.some(isWeather))render();refresh();refreshConditions();},30000);refresh();
 })();
 </script>
 <style>
