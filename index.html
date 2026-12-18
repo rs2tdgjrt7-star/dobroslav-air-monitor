@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.50</title>
+<title>Доброслав — повітряна обстановка 5.8.51</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -282,7 +282,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.50</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span><a href="https://alerts.energy/" target="_blank" rel="noopener noreferrer">Alerts Energy</a> — інформаційний партнер</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.51</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span><a href="https://alerts.energy/" target="_blank" rel="noopener noreferrer">Alerts Energy</a> — інформаційний партнер</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2455,6 +2455,7 @@ body.day-mode .map-weather details.weather-alerts summary{color:#644600}
 </nav>
 <div id="phonePower" hidden>
  <button id="phoneSchedule" type="button">Графік світла</button>
+ <button id="phoneEnergyLocal5851" type="button" aria-haspopup="dialog" aria-controls="energyLocal5851Dialog">⚡ Відключення громади</button>
  <a id="phoneDtek">Перевірити відключення в ДТЕК ↗</a>
 </div>
 <script>
@@ -2601,4 +2602,91 @@ body.phone-layout .dobro-label{font-size:11px;}
 body.phone-layout .leaflet-control-attribution{font-size:9px;line-height:1.3;}
 </style><script id="ui5840">
 (()=>{const nav=$('phoneNav');let last=0;function size(){if(!document.body.classList.contains('phone-layout'))return;const h=Math.ceil(nav.getBoundingClientRect().height);if(!h||h===last)return;last=h;document.body.style.setProperty('--phone-nav-height',h+'px');requestAnimationFrame(()=>map.invalidateSize({pan:false,animate:false}));}new ResizeObserver(size).observe(nav);size();})();
-</script></body></html>
+</script><!-- 5.8.51: окремий енергетичний Worker; не змінює основні API карти. -->
+<style id="energyLocal5851Style">
+#energyLocal5851Dialog{box-sizing:border-box;width:min(1000px,96vw);max-width:96vw;height:min(860px,94vh);height:min(860px,94dvh);max-height:94dvh;margin:auto;padding:0;border:1px solid #61768b;border-radius:16px;background:#142131;color:#eef5ff;overflow:hidden;overscroll-behavior:contain}
+#energyLocal5851Dialog:not([open]){display:none}
+#energyLocal5851Dialog[open]{display:flex;flex-direction:column}
+#energyLocal5851Dialog[open]:has(#energyLocal5851Frame[hidden]){height:auto;max-height:94dvh}
+#energyLocal5851Dialog::backdrop{background:#000a}
+#energyLocal5851Dialog .el5851-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #51647a}
+#energyLocal5851Dialog h2{margin:0;font-size:19px;line-height:1.3}
+#energyLocal5851Dialog .el5851-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#energyLocal5851Dialog .el5851-actions a,#energyLocal5851Dialog .el5851-actions button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:42px;margin:0;padding:8px 11px;border:1px solid #758ba3;border-radius:9px;background:#20374e;color:#f4f8fc;text-decoration:none;font:inherit;font-size:13px;font-weight:650}
+#energyLocal5851Dialog .el5851-actions a:focus-visible,#energyLocal5851Dialog .el5851-actions button:focus-visible,#phoneEnergyLocal5851:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#energyLocal5851Dialog .el5851-status{margin:0;padding:12px 14px;line-height:1.45;font-size:14px;color:#c2d3e1}
+#energyLocal5851Dialog .el5851-status[hidden],#energyLocal5851Frame[hidden]{display:none!important}
+#energyLocal5851Frame{width:100%;flex:1 1 auto;min-height:0;display:block;border:0;background:#edf3f6}
+#phoneEnergyLocal5851{background:#254861;color:#f3f7fb;border:1px solid #7ba7c4;border-radius:9px;width:100%;padding:8px;min-height:46px}
+body.day-mode #energyLocal5851Dialog{background:#eef4f8;color:#182c3e;border-color:#a2b5c8}
+body.day-mode #energyLocal5851Dialog .el5851-head{border-color:#c1cedb}
+body.day-mode #energyLocal5851Dialog .el5851-actions a,body.day-mode #energyLocal5851Dialog .el5851-actions button{background:#fff;color:#18567a;border-color:#a2b5c8}
+body.day-mode #energyLocal5851Dialog .el5851-status{color:#435a6d}
+@media(max-width:650px){#energyLocal5851Dialog{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}#energyLocal5851Dialog .el5851-head{padding:calc(10px + env(safe-area-inset-top)) 10px 10px;gap:7px}#energyLocal5851Dialog h2{font-size:17px}#energyLocal5851Dialog .el5851-actions{width:100%}#energyLocal5851Dialog .el5851-actions a,#energyLocal5851Dialog .el5851-actions button{flex:1 1 auto;font-size:12px;padding:7px 8px}#energyLocal5851Frame{padding-bottom:env(safe-area-inset-bottom)}}
+</style>
+<dialog id="energyLocal5851Dialog" aria-labelledby="energyLocal5851Title">
+  <div class="el5851-head">
+    <h2 id="energyLocal5851Title">⚡ Відключення електроенергії</h2>
+    <div class="el5851-actions">
+      <a href="https://www.dtek-oem.com.ua/ua/shutdowns" target="_blank" rel="noopener noreferrer">Перевірити адресу в ДТЕК ↗</a>
+      <a href="https://dobroslav-energy-local.gw85rpjd2z.workers.dev/" target="_blank" rel="noopener noreferrer">Відкрити окремо ↗</a>
+      <button id="energyLocal5851Close" type="button">Закрити ×</button>
+    </div>
+  </div>
+  <p class="el5851-status" id="energyLocal5851Status" role="status" aria-live="polite">Перевіряємо доступність модуля…</p>
+  <iframe id="energyLocal5851Frame" title="Електропостачання Доброславської громади" src="about:blank" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+</dialog>
+<script id="energyLocal5851Script">
+(() => {
+  'use strict';
+  const BASE='https://dobroslav-energy-local.gw85rpjd2z.workers.dev';
+  const byId=id=>document.getElementById(id);
+  const dialog=byId('energyLocal5851Dialog'),frame=byId('energyLocal5851Frame');
+  const status=byId('energyLocal5851Status'),close=byId('energyLocal5851Close');
+  const desktop=byId('emergencyDtekLink');
+  const mobileButton=byId('phoneEnergyLocal5851');
+  let previous=null,controller=null,generation=0,timer=null;
+  const say=message=>{status.hidden=false;status.textContent=message;};
+  const reset=()=>{generation++;if(controller){controller.abort();controller=null;}clearTimeout(timer);timer=null;frame.hidden=true;frame.src='about:blank';};
+  function fallbackDesktop(){
+    // Без підтримки діалогу чинне посилання ДТЕК продовжує працювати.
+    return typeof dialog.showModal==='function';
+  }
+  async function open(trigger){
+    if(dialog.open)return;
+    previous=trigger;
+    reset();
+    if(!fallbackDesktop())return;
+    dialog.showModal();close.focus();
+    say('Перевіряємо доступність модуля…');
+    const current=generation, ac=new AbortController();controller=ac;timer=setTimeout(()=>ac.abort(),8000);
+    try{
+      // GET health читає лише KV — не витрачає квоту партнерського API.
+      const r=await fetch(BASE+'/health',{cache:'no-store',credentials:'omit',signal:ac.signal});
+      if(!r.ok)throw Error('health');
+      const d=await r.json();
+      if(!dialog.open||generation!==current)return;
+      if(d.ok!==true||d.kv_connected!==true)throw Error('not ready');
+      if(d.public_enabled!==true){say('Розділ електропостачання поки працює в режимі тестування. Інформацію за адресою перевіряйте безпосередньо у ДТЕК.');return;}
+      frame.hidden=false;status.hidden=true;frame.src=BASE+'/';
+    }catch(e){
+      if(dialog.open&&generation===current)say('Не вдалося підключити розділ. Скористайтеся кнопкою «Відкрити окремо» або офіційним сервісом ДТЕК.');
+    }finally{if(generation===current){clearTimeout(timer);timer=null;controller=null;}}
+  }
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{reset();if(previous?.isConnected)previous.focus();previous=null;});
+  // Зберігаємо оригінальні href/target/rel: телефонна кнопка ДТЕК і fallback лишаються чинними.
+  desktop.setAttribute('aria-haspopup','dialog');desktop.setAttribute('aria-controls',dialog.id);
+  desktop.textContent='⚡ Відключення громади';
+  desktop.title='Відкрити розділ відключень громади. Перевірка адреси ДТЕК також доступна.';
+  desktop.addEventListener('click',event=>{
+    if(!fallbackDesktop()||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return;
+    event.preventDefault();open(desktop);
+  });
+  mobileButton.addEventListener('click',()=>{
+    if(!fallbackDesktop()){window.open(BASE+'/','_blank','noopener,noreferrer');return;}
+    open(mobileButton);
+  });
+})();
+</script>
+</body></html>
