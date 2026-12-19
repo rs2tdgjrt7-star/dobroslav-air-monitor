@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23111722'/%3E%3Ccircle cx='64' cy='64' r='43' fill='none' stroke='%23e2c34b' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='26' fill='none' stroke='%23ff9500' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%235ae39a' stroke='white' stroke-width='3'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<title>Доброслав — повітряна обстановка 5.8.56</title>
+<title>Доброслав — повітряна обстановка 5.8.57</title>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
@@ -283,7 +283,7 @@ body.day-mode .target-label{background:rgba(16,31,48,.94);color:#fff;border-colo
 <div aria-live="polite" id="noCoordLive" role="status"><b>Цілі без визначених координат</b>Очікуємо повідомлення джерела.</div><div id="v357Overview" role="status"><b>Повідомлення NEPTUN: очікуємо…</b><div class="muted">Позначки на карті: очікуємо дані</div></div><details id="reportPanel" style="margin-top:12px;border:1px solid #475569;border-radius:10px;padding:10px;background:#111c2b"><summary><b>Повідомлення NEPTUN · підтверджені й орієнтовні</b></summary><div id="reportList" style="margin-top:8px;font-size:13px;line-height:1.5;color:#d9e3ee">Очікуємо дані…</div></details><div id="civil38"><strong>Оповіщення · цивільний режим</strong><div id="civil38Banner" role="status">Очікуємо актуальних даних; офіційні сигнали мають пріоритет.</div><label><input checked="" id="minute38" type="checkbox"/> Нагадування про хвилину мовчання о 09:00</label><label><input checked="" id="zone38" type="checkbox"/> Звукове попередження для зони до 50 км</label><small>Звук працює лише за відкритої сторінки після натискання «Увімкнути звук». Відстані до непідтверджених цілей не встановлюються.</small></div><button id="sound">Увімкнути звук</button><div id="updated">Дані ще не отримані</div>
 </section>
 <div aria-label="Пояснення умовних позначень" class="legend" role="note"><span>Точкові позначки загроз не відображаються</span><span>🟡 Жовтий рівень · 🔴 червоний рівень</span><span>Фіолетовий — рівень не передано · блакитний пунктир — часткова тривога · сірий — даних немає</span><span>число = кількість за повідомленням, не перевірений підрахунок</span></div>
-<footer><div class="footer-sources"><span>Версія 5.8.56</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span><a href="https://alerts.energy/" target="_blank" rel="noopener noreferrer">Alerts Energy</a> — інформаційний партнер</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
+<footer><div class="footer-sources"><span>Версія 5.8.57</span><span><a href="https://neptun.in.ua/" target="_blank" rel="noopener noreferrer">NEPTUN</a> — неофіційні повідомлення</span><span><a href="https://alerts.in.ua/" target="_blank" rel="noopener noreferrer">alerts.in.ua</a> — статус області</span><span>UkraineAlarm — місцеві статуси</span><span><a href="https://neboskhyl.com" target="_blank" rel="noopener noreferrer">Небосхил</a> — додаткове джерело</span><span><a href="https://alerts.energy/" target="_blank" rel="noopener noreferrer">Alerts Energy</a> — інформаційний партнер</span><span>Офіційне оповіщення має пріоритет</span></div></footer>
 <script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DOBROSLAV_LAT=46.82,DOBROSLAV_LON=30.94;
@@ -2501,15 +2501,24 @@ body.phone-layout #energyPartner5852{bottom:calc(var(--phone-nav-height,64px) + 
 body.phone-layout:has(#mainPanel.phone-open) #energyPartner5852,body.phone-layout:has(#phonePower:not([hidden])) #energyPartner5852{visibility:hidden;pointer-events:none}
 #phoneEnergyState5852:not([hidden]){display:block;margin-top:4px}
 </style>
-<!-- 5.8.56: незалежний, лише для читання модуль газопостачання. -->
+<!-- 5.8.57: незалежний, лише для читання модуль газопостачання. -->
 <style id="gas5856Style">
 .toolbar #gasOpen5856,#phoneGas5856{background:#243b50;color:#e8f4ff;border:1px solid #7694ae;border-radius:10px;white-space:nowrap}
 #phoneGas5856{width:100%;min-height:46px}
-#gasDialog5856{box-sizing:border-box;width:min(580px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:1px solid #60788f;border-radius:16px;background:#142131;color:#f0f6ff;overflow:auto;overscroll-behavior:contain}
+#gasDialog5856{box-sizing:border-box;position:fixed;inset:0;width:min(580px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:fit-content;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:auto;padding:0;border:1px solid #60788f;border-radius:16px;background:#142131;color:#f0f6ff;overflow:hidden;overscroll-behavior:contain}
+#gasDialog5856[open]{display:flex;flex-direction:column}
+#gasDialog5856 .gas-heading5856,#gasDialog5856 .gas-actions5856{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px}
+#gasDialog5856 .gas-heading5856{border-bottom:1px solid #4c6074;justify-content:space-between}
+#gasDialog5856 .gas-actions5856{border-top:1px solid #4c6074}
+#gasDialog5856 .gas-body5856{box-sizing:border-box;min-height:0;min-width:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px;overflow-wrap:anywhere}
+#gasDialog5856 .gas-body5856 > :first-child{margin-top:0}
+#gasDialog5856 .gas-body5856 > :last-child{margin-bottom:0}
+#gasDialog5856 .gas-method5856 summary{font-size:14px;line-height:1.45;cursor:pointer;font-weight:600}
+#gasDialog5856 .gas-method5856 p{margin-bottom:0}
 #gasDialog5856:not([open]){display:none}
 #gasDialog5856::backdrop{background:#000a}
-#gasDialog5856 header{position:static;height:auto;padding:0;border:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;background:transparent;gap:10px}
-#gasDialog5856 h2{font-size:20px;margin:0}
+#gasDialog5856 h2{font-size:20px;line-height:1.25;margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+#gasClose5856{flex:0 0 auto;white-space:nowrap}
 #gasDialog5856 button{width:auto;margin:0;padding:9px 12px;min-height:44px;background:#233b50;border:1px solid #7891a8;color:#f0f6ff;font:600 14px/1.3 system-ui;border-radius:9px;cursor:pointer}
 #gasDialog5856 button:disabled{opacity:.65;cursor:default}
 #gasDialog5856 a{color:#a5d6ff}
@@ -2524,16 +2533,18 @@ body.day-mode #gasDialog5856 a{color:#15577e}
 body.day-mode #gasDialog5856 .gas-source5856 small{color:#455c70}
 body.day-mode #gasStatus5856{background:#e3ebf3;color:#273e52;border-color:#9fb3c7}
 body.day-mode #gasStatus5856[data-state="review"]{background:#fff2d4;color:#745107;border-color:#b3872e}
-@media(max-width:650px){#gasDialog5856{width:calc(100vw - 16px);max-width:calc(100vw - 16px);padding:12px;max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}#gasDialog5856 h2{font-size:18px}}
+@media(max-width:650px){#gasDialog5856{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}#gasDialog5856 h2{font-size:17px}#gasDialog5856 .gas-heading5856,#gasDialog5856 .gas-actions5856,#gasDialog5856 .gas-body5856{padding:10px 12px}#gasDialog5856 .gas-actions5856 button{width:100%}}
 </style>
 <dialog id="gasDialog5856" aria-labelledby="gasTitle5856">
- <header><h2 id="gasTitle5856">Газопостачання громади</h2><button id="gasClose5856" type="button">Закрити ×</button></header>
+ <div class="gas-heading5856"><h2 id="gasTitle5856">Газопостачання громади</h2><button id="gasClose5856" type="button" autofocus>Закрити ×</button></div>
+ <div class="gas-body5856" id="gasBody5856">
  <p id="gasStatus5856" role="status" aria-live="polite">Завантажуємо збережений звіт…</p>
  <p>Моніторинг оприлюднених повідомлень, а не фактичної наявності газу. Збіги назв потребують уточнення; відсутність повідомлень не підтверджує газопостачання.</p>
  <div class="gas-source5856"><a href="https://t.me/s/odesagas" target="_blank" rel="noopener noreferrer">Telegram АТ «Одесагаз» ↗</a><small id="gasTelegram5856">Час останньої перевірки невідомий.</small></div>
  <div class="gas-source5856"><a href="https://odgaz.odessa.ua/news-archive" target="_blank" rel="noopener noreferrer">Офіційний сайт АТ «Одесагаз» ↗</a><small id="gasWebsite5856">Час останньої перевірки невідомий.</small></div>
- <p>Telegram: отримані публікації за 72 години. Сайт: перша сторінка каталогу та відібрані статті; свіжість публікацій визначається за календарними днями. Повного архіву та адресних даних немає.</p>
- <button id="gasRefresh5856" type="button">Оновити звіт</button>
+ <details class="gas-method5856" id="gasMethod5856"><summary>Як перевіряються дані</summary><p>Telegram: отримані публікації за 72 години. Сайт: перша сторінка каталогу та відібрані статті; свіжість публікацій визначається за календарними днями. Повного архіву та адресних даних немає.</p></details>
+ </div>
+ <div class="gas-actions5856"><button id="gasRefresh5856" type="button">Оновити звіт</button></div>
 </dialog>
 <script id="gasMap5856Script">
 (()=>{
@@ -2572,7 +2583,9 @@ body.day-mode #gasStatus5856[data-state="review"]{background:#fff2d4;color:#7451
  function open(event){
    if(typeof dialog.showModal!=='function'){window.open('https://odgaz.odessa.ua/news-archive','_blank','noopener,noreferrer');return;}
    if(dialog.open)return;
-   previous=event.currentTarget;dialog.showModal();close.focus();read();
+   previous=event.currentTarget;
+   byId('gasMethod5856').open=false;
+   dialog.showModal();close.focus({preventScroll:true});dialog.scrollTop=0;byId('gasBody5856').scrollTop=0;read();
  }
  desktop.addEventListener('click',open);mobile.addEventListener('click',open);
  refresh.addEventListener('click',read);
